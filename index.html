@@ -1270,7 +1270,16 @@ $('tour').addEventListener('touchend',e=>{
 
 /* ---------- アクセス解析（Cloudflare Web Analytics・Cookieなし） ---------- */
 const CF_BEACON_TOKEN='a23232aa6efa49e7b6b65317015e7496';
-if(CF_BEACON_TOKEN&&/^https?:$/.test(location.protocol)&&!/^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname)){
+/* 自分の端末を集計から外す: ?noana=1 で除外、?noana=0 で解除（この端末・このブラウザだけ） */
+let NO_ANA=false;
+try{
+  const q=new URLSearchParams(location.search).get('noana');
+  if(q==='1')localStorage.setItem('otokurabe-noana','1');
+  if(q==='0')localStorage.removeItem('otokurabe-noana');
+  if(q!==null){alert(q==='1'?'この端末のアクセスは集計しないようにしました':'この端末のアクセスを集計に戻しました');history.replaceState(null,'',location.pathname+location.hash);}
+  NO_ANA=localStorage.getItem('otokurabe-noana')==='1';
+}catch(e){}
+if(CF_BEACON_TOKEN&&!NO_ANA&&/^https?:$/.test(location.protocol)&&!/^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname)){
   const sc=document.createElement('script');sc.defer=true;
   sc.src='https://static.cloudflareinsights.com/beacon.min.js';
   sc.dataset.cfBeacon=JSON.stringify({token:CF_BEACON_TOKEN,spa:false});

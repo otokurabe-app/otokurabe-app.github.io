@@ -368,6 +368,23 @@
       <p class="copyright">© 2026 おトクらべ</p>
     </div>
   </footer>
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a23232aa6efa49e7b6b65317015e7496"}'></script>
+  <script>
+  /* アクセス解析（Cloudflare・Cookieなし）。?noana=1 でこの端末を集計から除外、?noana=0 で解除 */
+  (function(){
+    var off=false;
+    try{
+      var q=new URLSearchParams(location.search).get('noana');
+      if(q==='1')localStorage.setItem('otokurabe-noana','1');
+      if(q==='0')localStorage.removeItem('otokurabe-noana');
+      if(q!==null){alert(q==='1'?'この端末のアクセスは集計しないようにしました':'この端末のアクセスを集計に戻しました');history.replaceState(null,'',location.pathname+location.hash);}
+      off=localStorage.getItem('otokurabe-noana')==='1';
+    }catch(e){}
+    if(off||/^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname))return;
+    var s=document.createElement('script');s.defer=true;
+    s.src='https://static.cloudflareinsights.com/beacon.min.js';
+    s.setAttribute('data-cf-beacon','{"token": "a23232aa6efa49e7b6b65317015e7496"}');
+    document.body.appendChild(s);
+  })();
+  </script>
 </body>
 </html>
