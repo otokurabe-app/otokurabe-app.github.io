@@ -6,6 +6,20 @@
 <title>おトクらべ｜かんたん単価比較</title>
 <meta name="apple-mobile-web-app-title" content="おトクらべ">
 <meta name="application-name" content="おトクらべ">
+<meta name="description" content="価格と量を入れるだけで、どれが一番お得かすぐわかる単価比較アプリ。お得に買えた金額も記録できます。無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="おトクらべ">
+<meta property="og:title" content="おトクらべ｜どっちがお得？がすぐわかる単価くらべアプリ">
+<meta property="og:description" content="価格と量を入れるだけで、どれが一番お得かすぐわかる。お得に買えた金額も記録できます。無料・登録不要。">
+<meta property="og:url" content="https://otokurabe-app.github.io/">
+<meta property="og:image" content="https://otokurabe-app.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="claude:search" content="商品の価格と内容量を入力すると、100gや100mlあたりの単価を計算して、どれが一番お得かをすぐに表示する単価比較ツールです。お得な商品を買ったら記録でき、これまでに節約できた合計金額や月ごとの推移を確認できます。値引き率や税抜表示、まとめ買いの入数にも対応し、最大6商品まで比べられます。スマホでも使えます。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -483,6 +497,19 @@ body[data-r=compare] .hist-btn { display: inline-flex; margin-left: 0; }
 
 /* チュートリアル */
 .tour-again { width: 100%; font-size: 14px; }
+
+/* データの保存 */
+.a2hs { margin-bottom: 10px; padding: 10px 12px; border-radius: 18px; background: var(--instructions-bg); }
+.a2hs p { margin: 0; font-size: 13px; line-height: 1.6; }
+.a2hs-btn { width: 100%; margin-top: 8px; }
+.a2hs-ios { margin-top: 6px !important; color: var(--accent); }
+.a2hs-ok { margin: 0 0 10px; color: var(--mute); font-size: 13px; }
+.backup { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.backup .btn { font-size: 13px; padding-left: 6px; padding-right: 6px; }
+.bk-note { margin: 6px 0 4px; }
+.log-a2hs { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 10px; border-radius: 16px; background: var(--instructions-bg); font-size: 12px; line-height: 1.5; }
+.log-a2hs p { flex: 1; margin: 0; }
+.log-a2hs button { flex: none; min-height: 36px; border: 0; background: transparent; color: var(--accent); font-weight: 800; font-size: 12px; cursor: pointer; }
 .tour { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; }
 .tour-bg { position: absolute; inset: 0; background: var(--sheet-overlay); animation: sheet-fade .25s ease; }
 .tour-card {
@@ -685,6 +712,7 @@ body[data-r=compare] .page { padding-top: 14px; }
     <section class="log-history">
       <div class="log-h"><h2>記録</h2><button class="clear" type="button" id="clearAll">すべて消す</button></div>
       <div id="lList"></div>
+      <div class="log-a2hs" id="logA2hs" hidden><p>記録が消えないように、<b>ホーム画面に追加</b>しておくと安心です。</p><button type="button" id="logA2hsHow">方法</button><button type="button" id="logA2hsX" aria-label="閉じる">×</button></div>
       <button class="btn ghost hist-link" type="button" data-hist>入力した内容（くらべた履歴）を見る</button>
       <div class="empty-row" id="lEmpty"><img data-mascot="mascot-think" src="assets/mascot-think.png" alt=""><p class="empty">まだ記録はありません。<br><a href="#compare">単価をくらべる →</a></p></div>
     </section>
@@ -709,6 +737,19 @@ body[data-r=compare] .page { padding-top: 14px; }
         <img src="assets/dog/mascot.png" alt=""><span class="theme-n">ボーダーコリー</span><span class="theme-sw sw-dog" aria-hidden="true"></span><span class="theme-c">ブルー</span>
       </button>
     </div>
+    <h3 class="set-k">データの保存</h3>
+    <div class="a2hs" id="a2hs" hidden>
+      <p class="a2hs-t"><b>ホーム画面に追加</b>すると、アプリのように開けて、電波がないお店でも使えます。記録も消えにくくなります。</p>
+      <button class="btn red a2hs-btn" type="button" id="a2hsBtn" hidden>ホーム画面に追加する</button>
+      <p class="a2hs-ios" id="a2hsIos" hidden></p>
+    </div>
+    <p class="a2hs-ok" id="a2hsOk" hidden>ホーム画面から開いています。電波がなくても使えます。</p>
+    <div class="backup">
+      <button class="btn ghost" type="button" id="bkOut">バックアップを保存</button>
+      <button class="btn ghost" type="button" id="bkIn">バックアップから戻す</button>
+      <input type="file" id="bkFile" accept="application/json,.json" hidden>
+    </div>
+    <p class="about bk-note">機種変更のときや、念のための保存に。記録・くらべた履歴・設定をファイルに保存できます。</p>
     <h3 class="set-k">使い方</h3>
     <button class="btn ghost tour-again" type="button" id="tourAgain">チュートリアルをもう一度見る</button>
     <div class="tip-box" id="tipBox" hidden>
@@ -1123,6 +1164,7 @@ function renderStats(){
   $('hMonth').textContent=$('lMonth').textContent=yen(month);
   $('hCount').textContent=$('lCount').textContent=log.length;
   $('lAvg').textContent=log.length?yen(tot/log.length):'0';
+  if(window.updateA2hs)updateA2hs();
   // ホーム：最新3件
   $('hRecent').innerHTML=log.slice(0,3).map(r=>recHTML(r,false)).join('');
   $('hEmpty').hidden=log.length>0;$('hMore').hidden=log.length<=3;
@@ -1204,7 +1246,59 @@ $('tour').addEventListener('touchend',e=>{
   if(Math.abs(dx)>50)stepTour(dx<0?1:-1);
 });
 
-build();route();
+/* ---------- ホーム画面に追加・オフライン ---------- */
+const A2HSX='otoku-a2hs-x';
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let installEvt=null;
+window.updateA2hs=function(){
+  const sa=isStandalone();
+  $('a2hs').hidden=sa;$('a2hsOk').hidden=!sa;
+  $('a2hsBtn').hidden=!installEvt;
+  $('a2hsIos').hidden=!!installEvt;
+  $('a2hsIos').innerHTML=isIOS?'Safariの下にある <b>共有ボタン</b>（□に↑）→「<b>ホーム画面に追加</b>」をタップしてください。':'ブラウザの右上の <b>メニュー</b>（︙）→「<b>ホーム画面に追加</b>」または「<b>アプリをインストール</b>」をタップしてください。';
+  let x=null;try{x=localStorage.getItem(A2HSX)}catch(e){}
+  $('logA2hs').hidden=sa||!!x||!log.length;
+};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;updateA2hs()});
+addEventListener('appinstalled',()=>{installEvt=null;updateA2hs()});
+$('a2hsBtn').addEventListener('click',async()=>{
+  if(!installEvt)return;installEvt.prompt();
+  try{await installEvt.userChoice}catch(e){}
+  installEvt=null;updateA2hs();
+});
+$('logA2hsHow').addEventListener('click',()=>{$('setOpen').click();setTimeout(()=>$('a2hs').scrollIntoView({block:'center'}),50)});
+$('logA2hsX').addEventListener('click',()=>{try{localStorage.setItem(A2HSX,'1')}catch(e){}updateA2hs()});
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+// 端末の容量が足りなくなっても、なるべく消さないようにお願いする（対応ブラウザのみ）
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+
+/* ---------- バックアップ ---------- */
+$('bkOut').addEventListener('click',()=>{
+  const data={};
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('otoku-'))data[k]=localStorage.getItem(k)}
+  const d=new Date(),pad=n=>String(n).padStart(2,'0');
+  const name=`otokurabe-backup-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.json`;
+  const blob=new Blob([JSON.stringify({app:'otokurabe',v:1,at:d.toISOString(),data},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+});
+$('bkIn').addEventListener('click',()=>$('bkFile').click());
+$('bkFile').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  let j=null;try{j=JSON.parse(await f.text())}catch(err){}
+  if(!j||j.app!=='otokurabe'||!j.data||typeof j.data!=='object'){alert('おトクらべのバックアップファイルではないようです。');return}
+  let n=0;try{const l=JSON.parse(j.data[LOGKEY]||'[]');n=Array.isArray(l)?l.length:0}catch(err){}
+  const when=j.at?new Date(j.at).toLocaleDateString('ja-JP'):'';
+  if(!confirm(`${when?when+'の':''}バックアップ（記録 ${n}件）に戻しますか？\nいまの記録や履歴は、このバックアップの内容に置きかわります。`))return;
+  Object.keys(localStorage).filter(k=>k.startsWith('otoku-')).forEach(k=>localStorage.removeItem(k));
+  Object.entries(j.data).forEach(([k,v])=>{if(k.startsWith('otoku-')&&typeof v==='string')localStorage.setItem(k,v)});
+  location.reload();
+});
+
+build();route();updateA2hs();
 // はじめて開いたときだけ表示（すでに使っている人には出さない）
 let seen=null;try{seen=localStorage.getItem(TOURKEY)}catch(e){}
 if(!seen&&!log.length&&!hist.length)openTour();
