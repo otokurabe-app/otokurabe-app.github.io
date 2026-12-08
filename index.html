@@ -476,14 +476,20 @@ body[data-r=compare] .hist-btn { display: inline-flex; margin-left: 0; }
 
 /* 楽天でさがすリンク（PR） */
 .shop {
-  display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 12px;
-  border: 1px dashed var(--panel-border); border-radius: 999px; background: var(--card);
-  color: var(--accent); font-size: 13px; font-weight: 800; text-decoration: none;
+  --rk: #bf0000;
+  display: flex; align-items: center; gap: 9px; min-height: 50px; padding: 7px 12px 7px 8px;
+  border: 1.5px solid #f0b3b3; border-radius: 999px; background: #fff6f5;
+  color: var(--ink); font-size: 14px; font-weight: 800; text-decoration: none;
+  box-shadow: 0 3px 10px #bf00001a; transition: transform .15s, box-shadow .15s;
 }
-.shop:hover { background: var(--accent-soft); }
-.shop svg { flex: none; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.shop:hover { background: #ffecea; box-shadow: 0 4px 14px #bf000029; }
+.shop:active { transform: scale(.98); }
+.shop .shop-ic { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--rk); color: #fff; }
+.shop svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.shop .rk { color: var(--rk); font-weight: 900; }
+.shop .shop-go { flex: none; color: var(--rk); font-size: 20px; font-weight: 900; line-height: 1; }
 .shop-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.shop .pr { flex: none; padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; color: var(--mute); font-size: 10px; font-weight: 800; }
+.shop .pr { flex: none; padding: 1px 6px; border: 1px solid #e3c4c4; border-radius: 6px; background: #fff; color: var(--mute); font-size: 10px; font-weight: 800; }
 .about { margin: 0; color: var(--mute); font-size: 12px; line-height: 1.6; }
 
 /* 応援（投げ銭） */
@@ -684,8 +690,8 @@ body[data-r=compare] .page { padding-top: 14px; }
       <button class="btn red" id="record" type="button"></button>
     </div>
     <a class="shop" id="shop" target="_blank" rel="sponsored noopener" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>
-      <span class="shop-t" id="shopT"></span><span class="pr">PR</span>
+      <span class="shop-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg></span>
+      <span class="shop-t" id="shopT"></span><span class="pr">PR</span><span class="shop-go" aria-hidden="true">›</span>
     </a>
   </aside>
   <div class="acts">
@@ -1058,7 +1064,10 @@ function renderShop(kw){
   const a=$('shop');
   if(!RAKUTEN_AFF_ID||!kw){a.hidden=true;return}
   a.href=rakutenUrl(kw);
-  $('shopT').textContent=`「${kw.length>14?kw.slice(0,14)+'…':kw}」を楽天でさがす`;
+  const t=$('shopT');t.textContent='';
+  t.append(`「${kw.length>14?kw.slice(0,14)+'…':kw}」を`);
+  const rk=document.createElement('span');rk.className='rk';rk.textContent='楽天';
+  t.append(rk,'でさがす');
   a.hidden=false;
 }
 
