@@ -1,9 +1,9 @@
 /* おトクらべ：電波がなくても開けるように、ページと画像を端末に保存する */
-const CACHE = 'otoku-v2';
+const CACHE = 'otoku-v3';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
-  './assets/icon.png', './assets/logo.png', './assets/mascot.png', './assets/mascot-happy.png', './assets/mascot-think.png',
-  './assets/dog/icon.png', './assets/dog/logo.png', './assets/dog/mascot.png', './assets/dog/mascot-happy.png', './assets/dog/mascot-think.png',
+  './assets/icon.png', './assets/logo.webp', './assets/mascot.webp', './assets/mascot-happy.webp', './assets/mascot-think.webp',
+  './assets/dog/icon.png', './assets/dog/logo.webp', './assets/dog/mascot.webp', './assets/dog/mascot-happy.webp', './assets/dog/mascot-think.webp',
   './assets/icon-192.png', './assets/icon-512.png'
 ];
 
