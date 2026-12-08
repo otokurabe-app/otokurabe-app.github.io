@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>どっちがお得？ 単価比較</title>
+<meta name="claude:search" content="商品の価格と内容量を入力すると、100gや100mlあたりの単価を計算して、どれが一番お得かをすぐに表示する単価比較ツールです。お得な商品を買ったら記録でき、これまでに節約できた合計金額や月ごとの推移を確認できます。値引き率や税抜表示、まとめ買いの入数にも対応し、最大6商品まで比べられます。スマホでも使えます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#ff7790" id="themeColor">
+<link rel="icon" type="image/png" href="assets/icon.png" id="favicon">
+<link rel="apple-touch-icon" href="assets/icon.png" id="touchIcon">
+<script>/* きせかえ：色がちらつかないよう、最初に読む */try{var t=localStorage.getItem('otoku-theme');if(t==='dog')document.documentElement.dataset.theme='dog'}catch(e){}</script>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #fff7f1;
+  --card: #fffdf9;
+  --ink: #502d38;
+  --mute: #75515c;
+  --line: #efd2cb;
+  --accent: #9e294d;
+  --accent-soft: #ffe5e8;
+  --tag-header: #ffeadb;
+  --header-gradient: linear-gradient(125deg, #ff6f91, #ff8a7a);
+  --action: linear-gradient(120deg, #a72d53, #ac3b48);
+  --shadow-color: #873b4e13;
+  --page-glow: #ffefea;
+  --header-blob-top: #fff0c88c;
+  --header-blob-bottom: #ffca9d9c;
+  --header-dots: #fff8ed70;
+  --header-ink: #532432;
+  --brand-shadow: #81304727;
+  --button-shadow: #9e294d25;
+  --summary-gradient: linear-gradient(145deg, #fff4de, #ffe1e7);
+  --hero-dots: #fff8ef;
+  --hero-blob: linear-gradient(145deg, #ffc4d5, #ffd49d);
+  --cream: #fffdf3;
+  --caption-shadow: #873b4e1f;
+  --stats-bg: #fffdf5;
+  --instructions-bg: #fff4ec;
+  --step-number-bg: #ffdfdd;
+  --winner-border: #c34164;
+  --winner-shadow: #af38582c;
+  --winner-header: linear-gradient(120deg, #ffd2df, #ffe3d5);
+  --input-bg: #fff8f4;
+  --badge-shadow: #9e294d32;
+  --badge-border: #fff5ed;
+  --heart: #ff6f91;
+  --coin-gradient: radial-gradient(circle at 35% 30%, #fff6c4, #ffcf3f 55%, #e9a514);
+  --coin-ink: #a8660a;
+  --coin-shadow: #a8660a55;
+  --star: #ffc93c;
+  --add-border: #da9aab;
+  --add-bg: #fff2f0;
+  --result-tint: #ffedef;
+  --bars-bg: #fffaf6;
+  --bar-track: #f6e2dd;
+  --bar-fill: #d7a0ad;
+  --panel-border: #eab6c0;
+  --calculation-bg: #fff0ee;
+  --stepper-bg: #fff5ef;
+  --toast-bg: #fff3e9;
+  --toast-shadow: #70314635;
+  --record-bg: #fff5ee;
+  --record-border: #f2dbd3;
+  --month-track: #fff0ea;
+  --month-fill: linear-gradient(#eda5b7, #d47b95);
+  --month-current-fill: linear-gradient(#e55b80, #a72d53);
+  --header-button-border: #fff6ee;
+  --header-button-bg: #fffaf3;
+  --header-button-shadow: #81304722;
+  --sheet-overlay: #5a243566;
+  --sheet-top: #fff6ef;
+  --sheet-shadow: #70314633;
+  --sheet-handle: #e9c4c9;
+  --history-current-border: #e3a1b2;
+  --history-current-bg: #fff4f6;
+  --history-hover: #fff7f3;
+  --shadow: 0 8px 24px var(--shadow-color);
+}
+:root[data-theme="dog"] {
+  --bg: #f0f7ff;
+  --card: #fcfeff;
+  --ink: #173456;
+  --mute: #435c79;
+  --line: #c8dcef;
+  --accent: #244e96;
+  --accent-soft: #dcecff;
+  --tag-header: #e2f2fb;
+  --header-gradient: linear-gradient(125deg, #4f8cff, #5cc6e8);
+  --action: linear-gradient(120deg, #3153a4, #155b86);
+  --shadow-color: #274f8215;
+  --page-glow: #e2f3ff;
+  --header-blob-top: #d5f8ff8c;
+  --header-blob-bottom: #a7e2ff9c;
+  --header-dots: #f3fcff70;
+  --header-ink: #102a4f;
+  --brand-shadow: #153c7427;
+  --button-shadow: #244e9625;
+  --summary-gradient: linear-gradient(145deg, #f3fbff, #daecff);
+  --hero-dots: #f8fcff;
+  --hero-blob: linear-gradient(145deg, #b3d6ff, #bceef7);
+  --cream: #f9fdff;
+  --caption-shadow: #274f821f;
+  --stats-bg: #fbfdff;
+  --instructions-bg: #eaf5ff;
+  --step-number-bg: #d4e8ff;
+  --winner-border: #4779bc;
+  --winner-shadow: #365c9b2c;
+  --winner-header: linear-gradient(120deg, #cde2ff, #dcf4fb);
+  --input-bg: #f3f9ff;
+  --badge-shadow: #244e9632;
+  --badge-border: #f4faff;
+  --heart: #4f8cff;
+  --coin-gradient: radial-gradient(circle at 35% 30%, #e9fbff, #8edbf4 55%, #5b96df);
+  --coin-ink: #163e75;
+  --coin-shadow: #244e9655;
+  --star: #369cce;
+  --add-border: #86a9d3;
+  --add-bg: #edf6ff;
+  --result-tint: #e7f3ff;
+  --bars-bg: #f7fbff;
+  --bar-track: #dceafa;
+  --bar-fill: #82a7d4;
+  --panel-border: #b5d1eb;
+  --calculation-bg: #eaf4ff;
+  --stepper-bg: #f1f8ff;
+  --toast-bg: #ebf7ff;
+  --toast-shadow: #1d3f7135;
+  --record-bg: #f0f8ff;
+  --record-border: #d0e2f3;
+  --month-track: #eaf4ff;
+  --month-fill: linear-gradient(#9ec6f3, #6896cd);
+  --month-current-fill: linear-gradient(#568be1, #3153a4);
+  --header-button-border: #f2faff;
+  --header-button-bg: #f5fbff;
+  --header-button-shadow: #153c7422;
+  --sheet-overlay: #142e5266;
+  --sheet-top: #f5fbff;
+  --sheet-shadow: #1d3f7133;
+  --sheet-handle: #b9d0e8;
+  --history-current-border: #99bde3;
+  --history-current-bg: #edf6ff;
+  --history-hover: #f1f8ff;
+}
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top, var(--page-glow), transparent 48rem), var(--bg);
+  color: var(--ink);
+  font: 500 16px/1.55 "M PLUS Rounded 1c", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: calc(94px + env(safe-area-inset-bottom));
+}
+button, input, select { font: inherit; color: inherit; }
+a { color: inherit; text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.top {
+  background:
+    radial-gradient(circle at 90% -45px, var(--header-blob-top) 0 116px, transparent 117px),
+    radial-gradient(circle at 6% 115%, var(--header-blob-bottom) 0 54px, transparent 55px),
+    radial-gradient(circle, var(--header-dots) 1px, transparent 1.6px) 0 0 / 13px 13px,
+    var(--header-gradient);
+  color: var(--header-ink);
+  padding: 19px 18px 23px;
+  border-radius: 0 0 28px 28px;
+}
+.top-in { max-width: 1080px; margin: auto; }
+.brand { display: flex; align-items: center; gap: 11px; }
+.brand img { width: 44px; height: 44px; border-radius: 15px; box-shadow: 0 3px 8px var(--brand-shadow); }
+.top h1 { margin: 0; font-size: clamp(27px, 5vw, 39px); line-height: 1.16; font-weight: 900; }
+.top p { margin: 8px 0 0; max-width: 36em; font-size: 14px; font-weight: 700; }
+.page { max-width: 1116px; margin: auto; padding: 20px 16px 28px; }
+
+.nav {
+  position: fixed; z-index: 10; bottom: 0; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 5px;
+  padding: 7px 12px calc(7px + env(safe-area-inset-bottom));
+  background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -6px 24px var(--shadow-color);
+}
+.nav a {
+  flex: 1; max-width: 155px; min-height: 53px; display: grid; place-items: center;
+  align-content: center; gap: 2px; border-radius: 999px;
+  text-decoration: none; color: var(--mute); font-size: 12px; font-weight: 800;
+}
+.nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nav a[aria-current=page] { background: var(--accent-soft); color: var(--accent); }
+.btn, .tbuy {
+  min-height: 44px; padding: 8px 16px; border-radius: 999px;
+  border: 1px solid transparent; background: var(--action); color: #fff;
+  font-weight: 800; cursor: pointer; text-decoration: none; text-align: center;
+  display: inline-flex; align-items: center; justify-content: center; overflow-wrap: anywhere;
+}
+.btn.red, .tbuy { box-shadow: 0 4px 9px var(--button-shadow); }
+.btn.ghost { color: var(--accent); background: var(--card); border-color: var(--line); }
+button:disabled { opacity: .58; cursor: default; }
+
+.home, .wrap, .log { display: grid; gap: 20px; align-items: start; }
+.home-main, .go, .log-l { display: grid; gap: 12px; }
+.sum, .recent, .months, .res, .log-history {
+  border: 1px solid var(--line); border-radius: 26px; background: var(--card); box-shadow: var(--shadow);
+}
+.sum {
+  position: relative; isolation: isolate; overflow: hidden; padding: 18px;
+  background: var(--summary-gradient);
+  display: grid; align-content: center; gap: 6px;
+}
+.home-hero {
+  min-height: 191px; grid-template-columns: minmax(0, 1fr) minmax(95px, 39%); align-items: center;
+}
+.home-hero::before {
+  content: ""; position: absolute; z-index: -1; width: 175px; height: 175px;
+  right: -18px; top: -10px; border-radius: 50%;
+  background: radial-gradient(circle, var(--hero-dots) 1px, transparent 1.6px) 0 0 / 10px 10px,
+              var(--hero-blob);
+}
+.hero-art { position: relative; align-self: end; }
+.hero-art img { display: block; width: 100%; height: auto; }
+.hero-caption {
+  position: absolute; right: -4px; top: -14px; z-index: 1; transform: rotate(8deg);
+  padding: 3px 8px; border-radius: 999px; background: var(--cream);
+  color: var(--accent); box-shadow: 0 2px 6px var(--caption-shadow); font-size: 11px; font-weight: 900;
+}
+.sum .k, .sum .big, .sum .stats { margin: 0; }
+.sum .k { color: var(--mute); font-size: 13px; font-weight: 800; }
+.sum .big { color: var(--accent); font-size: clamp(37px, 9vw, 56px); line-height: 1.15; font-weight: 900; overflow-wrap: anywhere; }
+.sum .big small { margin-left: 3px; color: var(--ink); font-size: .4em; }
+.sum .stats { display: flex; flex-wrap: wrap; gap: 5px 8px; margin-top: 8px; font-size: 13px; }
+.sum .stats span { padding: 4px 9px; border-radius: 999px; background: var(--stats-bg); }
+.go .btn { min-height: 52px; justify-content: space-between; font-size: 16px; padding-inline: 20px; }
+.go .btn span { font-size: 21px; }
+.recent, .months, .log-history { padding: 16px; }
+.recent h2, .log h2 { margin: 0 0 10px; font-size: 18px; font-weight: 900; }
+.empty { color: var(--mute); font-size: 14px; margin: 0; }
+.empty-row { display: flex; align-items: center; gap: 10px; }
+.empty-row img { width: 67px; height: 67px; object-fit: contain; flex: none; }
+.empty-row a, .more { color: var(--accent); font-weight: 800; }
+.empty-row a { display: inline-flex; min-height: 44px; align-items: center; }
+.how { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: h; display: grid; gap: 6px; }
+.how li { counter-increment: h; display: flex; align-items: center; gap: 9px; padding: 8px; background: var(--instructions-bg); border-radius: 14px; font-size: 14px; }
+.how li::before {
+  content: counter(h); display: grid; place-items: center; flex: none; width: 26px; height: 26px;
+  border-radius: 50%; color: var(--accent); background: var(--step-number-bg); font-weight: 900;
+}
+.more { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+
+.tags { display: grid; grid-template-columns: minmax(0, 1fr); gap: 15px; }
+.tbar { grid-column: 1/-1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.sample { margin: 0; color: var(--mute); font-size: 13px; }
+.tax { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; margin-left: auto; }
+.tax select, .box, .nm { border: 1px solid var(--line); background: var(--card); border-radius: 12px; }
+.tax select { min-height: 44px; padding: 0 8px; font-size: 16px; }
+.tag { position: relative; background: var(--card); border: 2px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+.tag.win { border-color: var(--winner-border); box-shadow: 0 7px 22px var(--winner-shadow); }
+.tag-h { display: flex; align-items: center; gap: 7px; padding: 10px; border-radius: 20px 20px 0 0; background: var(--tag-header); }
+.tag.win .tag-h { background: var(--winner-header); }
+.lab { display: grid; place-items: center; flex: none; width: 29px; height: 29px; border-radius: 50%; background: var(--card); color: var(--accent); font-weight: 900; }
+.nm { flex: 1; width: 100%; height: 44px; padding: 0 8px; font-weight: 800; }
+.nm::placeholder { color: var(--mute); font-weight: 500; font-size: 14px; }
+.tag [data-del], .rec .x {
+  flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--accent); font-size: 22px; cursor: pointer;
+}
+.tag [data-del]:hover, .rec .x:hover { background: var(--accent-soft); }
+.tag .body { padding: 13px; display: grid; gap: 9px; }
+.f { display: grid; gap: 3px; color: var(--mute); font-size: 13px; font-weight: 700; }
+.box { display: flex; align-items: center; gap: 5px; min-height: 48px; padding: 0 8px; background: var(--input-bg); }
+.box:focus-within { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.box input { flex: 1; width: 100%; min-height: 44px; border: 0; background: transparent; outline: none; font-size: 16px; text-align: right; }
+.box em { font-style: normal; white-space: nowrap; font-size: 13px; }
+.box select { max-width: 65%; min-height: 44px; border: 0; background: transparent; font-size: 16px; cursor: pointer; }
+.price .box input { font-size: 25px; font-weight: 900; }
+.tag .body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 11px 12px 12px; }
+.foot, .tag .tbuy { grid-column: 1 / -1; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px; border-top: 1px dashed var(--line); }
+.foot .chk { min-height: 44px; align-self: center; }
+.foot .up { padding-top: 0; border-top: 0; }
+.price .box input { font-size: 22px; }
+.two { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 8px; }
+.chk { display: flex; align-items: center; align-self: end; min-height: 48px; gap: 5px; font-size: 13px; cursor: pointer; }
+.chk input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.up { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 5px; padding-top: 9px; border-top: 1px dashed var(--line); }
+.up b { font-size: 27px; font-weight: 900; line-height: 1; }
+.up small { color: var(--mute); }
+.tag.win .up b { color: var(--accent); }
+.tag .badge {
+  display: none; place-items: center; position: absolute; right: 14px; top: -13px; z-index: 1;
+  padding: 3px 13px; border-radius: 999px; background: var(--action); color: white;
+  font-weight: 900; font-size: 13px; transform: rotate(6deg); box-shadow: 0 4px 8px var(--badge-shadow);
+  border: 2px solid var(--badge-border); pointer-events: none;
+}
+.tag.win .badge { display: grid; }
+.tbuy { display: none; }
+.tag.win .tbuy { display: flex; }
+/* 「これを買った」ボタンのアニメーション */
+.tbuy, #record { transition: transform .12s ease, filter .12s ease; }
+.tbuy:not(:disabled), #record:not(:disabled) { animation: buy-nudge 2.8s ease-in-out infinite; }
+.tbuy:not(:disabled):hover, #record:not(:disabled):hover { filter: brightness(1.06); }
+.tbuy:not(:disabled):active, #record:not(:disabled):active { transform: scale(.93); animation: none; }
+@keyframes buy-nudge { 0%, 78%, 100% { transform: scale(1); } 84% { transform: scale(1.05, .95); } 90% { transform: scale(.97, 1.03); } 95% { transform: scale(1.02); } }
+.tbuy.pop, #record.pop { animation: buy-pop .55s cubic-bezier(.3, 1.6, .5, 1) !important; }
+@keyframes buy-pop { 0% { transform: scale(.85); } 40% { transform: scale(1.12, .92); } 65% { transform: scale(.96, 1.05); } 100% { transform: scale(1); } }
+.fx { position: fixed; z-index: 30; pointer-events: none; left: 0; top: 0; display: grid; place-items: center; font-weight: 900; line-height: 1; }
+.fx.coin { width: 22px; height: 22px; border-radius: 50%; background: var(--coin-gradient); color: var(--coin-ink); font-size: 12px; box-shadow: 0 1px 2px var(--coin-shadow); }
+.fx.heart { color: var(--heart); font-size: 20px; }
+.fx.star { color: var(--star); font-size: 18px; }
+.fx.amt { color: var(--accent); font-size: 26px; text-shadow: 0 2px 0 #fff, 0 0 10px #fff; white-space: nowrap; }
+.toast.on img { animation: mascot-hop .7s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes mascot-hop { 0% { transform: translateY(16px) scale(.6) rotate(-8deg); } 60% { transform: translateY(-8px) scale(1.08) rotate(4deg); } 100% { transform: none; } }
+.add { min-height: 52px; border: 2px dashed var(--add-border); border-radius: 22px; background: var(--add-bg); color: var(--accent); font-weight: 800; cursor: pointer; }
+.add:hover { background: var(--accent-soft); }
+
+.res { order: -1; display: grid; gap: 10px; padding: 16px; background: linear-gradient(145deg, var(--cream), var(--result-tint)); }
+.res-head { display: grid; grid-template-columns: minmax(0, 1fr) 72px; align-items: center; gap: 6px; }
+.res-head img { width: 72px; height: 72px; object-fit: contain; justify-self: end; }
+.res-k { display: inline-block; margin: 0 0 5px; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 900; }
+.res h2 { margin: 0; font-size: clamp(23px, 5vw, 31px); line-height: 1.24; font-weight: 900; overflow-wrap: anywhere; }
+.res h2 .w { color: var(--accent); }
+.sub, .note { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.sub { font-weight: 800; }
+.note:empty, .bars:empty { display: none; }
+.bars { display: grid; gap: 7px; padding: 8px 9px; background: var(--bars-bg); border-radius: 14px; }
+.bar { display: grid; grid-template-columns: minmax(0, 5.5em) minmax(0, 1fr) auto; align-items: center; gap: 7px; font-size: 13px; }
+.bar .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .t { height: 10px; overflow: hidden; border-radius: 999px; background: var(--bar-track); }
+.bar .t i { display: block; height: 100%; border-radius: inherit; background: var(--bar-fill); transition: width .25s; }
+.bar.win .t i { background: var(--action); }
+.bar .v { white-space: nowrap; text-align: right; font-weight: 800; }
+.bar.win .v { color: var(--accent); }
+.buy { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--panel-border); border-radius: 19px; background: var(--card); }
+.buy-k, .buy-how, .buy-calc { margin: 0; }
+.buy-k { color: var(--accent); font-weight: 900; }
+.buy-how { color: var(--mute); font-size: 13px; }
+.buy-calc { padding: 7px 9px; background: var(--calculation-bg); border-radius: 11px; font-size: 13px; overflow-wrap: anywhere; }
+.buy-calc b { color: var(--accent); }
+.buy-row { display: flex; align-items: center; justify-content: space-between; gap: 7px; font-size: 14px; font-weight: 800; }
+.step { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; background: var(--stepper-bg); }
+.step button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--accent); font-size: 19px; font-weight: 900; cursor: pointer; }
+.step button:hover:enabled { background: var(--accent-soft); }
+.step output { min-width: 2em; text-align: center; }
+.buy .btn { min-height: 48px; }
+.acts { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.acts .btn, .msg { font-size: 13px; }
+.msg { color: var(--mute); }
+.toast {
+  position: fixed; z-index: 20; left: 50%; bottom: calc(82px + env(safe-area-inset-bottom));
+  width: min(calc(100% - 28px), 430px); padding: 12px 15px; border: 1px solid var(--panel-border);
+  border-radius: 22px; background: var(--toast-bg); box-shadow: 0 9px 30px var(--toast-shadow);
+  visibility: hidden; opacity: 0; transform: translate(-50%, 12px);
+  transition: opacity .2s, transform .2s, visibility .2s; font-size: 14px;
+}
+.toast.on { visibility: visible; opacity: 1; transform: translate(-50%, 0); }
+.toast img { float: right; width: 72px; height: 72px; margin-left: 4px; object-fit: contain; }
+.toast p { margin: 0; font-weight: 800; }
+.toast p b { color: var(--accent); font-size: 21px; }
+.toast div { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.toast a, .toast button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--accent); background: none; border: 0; text-decoration: underline; cursor: pointer; font-weight: 800; }
+
+.recs { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.rec { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 7px; padding: 7px; background: var(--record-bg); border: 1px solid var(--record-border); border-radius: 15px; }
+.rec.rm { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+.rec .d { display: grid; place-items: center; min-width: 34px; padding: 4px; background: var(--accent-soft); border-radius: 9px; color: var(--accent); font-size: 11px; line-height: 1.2; }
+.rec .d b { font-size: 16px; }
+.rec .t { display: grid; }
+.rec .t b, .rec .t small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rec .t b { font-size: 14px; }
+.rec .t small { color: var(--mute); font-size: 12px; }
+.rec .s { color: var(--accent); font-size: 14px; font-weight: 900; white-space: nowrap; }
+.mbars { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; height: 143px; margin-top: 12px; }
+.mb { display: grid; grid-template-rows: 1.5em 1fr auto; gap: 4px; text-align: center; font-size: 12px; }
+.mb .v { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 800; }
+.mb .c { display: flex; align-items: flex-end; justify-content: center; border-radius: 8px; background: var(--month-track); }
+.mb .c i { display: block; width: 76%; min-height: 2px; border-radius: 8px 8px 3px 3px; background: var(--month-fill); transition: height .3s; }
+.mb.now .c i { background: var(--month-current-fill); }
+.mb .m { color: var(--mute); }
+.mb.now .m { color: var(--accent); font-weight: 900; }
+.log-h, .mon { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.log-h h2 { margin: 0; }
+.clear { min-height: 44px; padding: 0 6px; border: 0; border-radius: 999px; background: transparent; color: var(--accent); font-size: 13px; text-decoration: underline; cursor: pointer; }
+.mon { margin: 13px 0 6px; padding: 4px 8px; color: var(--accent); background: var(--accent-soft); border-radius: 999px; font-size: 13px; font-weight: 900; }
+
+/* 履歴ボタンと履歴パネル */
+.hist-btn {
+  display: none; align-items: center; gap: 5px; margin-left: auto; min-height: 44px; padding: 0 14px;
+  border: 2px solid var(--header-button-border); border-radius: 999px; background: var(--header-button-bg); color: var(--accent);
+  font-weight: 900; font-size: 14px; cursor: pointer; box-shadow: 0 3px 8px var(--header-button-shadow);
+}
+.hist-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+body[data-r=compare] .hist-btn { display: inline-flex; margin-left: 0; }
+.set-btn {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin-left: auto; padding: 0;
+  border: 2px solid var(--header-button-border); border-radius: 50%; background: var(--header-button-bg); color: var(--accent);
+  cursor: pointer; box-shadow: 0 3px 8px var(--header-button-shadow);
+}
+.set-btn svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.set-k { margin: 6px 0 10px; font-size: 15px; font-weight: 900; }
+.themes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.theme-card {
+  position: relative; display: grid; justify-items: center; gap: 4px; padding: 12px 8px 14px;
+  border: 2px solid var(--line); border-radius: 22px; background: var(--card); cursor: pointer; font-weight: 800;
+}
+:root[data-theme="dog"] .theme-card[data-theme-pick="cat"] {
+  --card: #fffdf9;
+  --line: #efd2cb;
+  --ink: #502d38;
+  --mute: #75515c;
+  color: var(--ink);
+}
+.theme-card img { width: 92px; height: 92px; object-fit: contain; }
+.theme-n { font-size: 15px; }
+.theme-c { color: var(--mute); font-size: 12px; }
+.theme-sw { width: 60px; height: 10px; border-radius: 999px; }
+.sw-cat { background: linear-gradient(90deg, #ff6f91, #ff8a7a); }
+.sw-dog { background: linear-gradient(90deg, #4f8cff, #5cc6e8); }
+.theme-card[aria-checked=true] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.theme-card[aria-checked=true]::after {
+  content: "✓"; position: absolute; top: 8px; right: 10px; display: grid; place-items: center;
+  width: 24px; height: 24px; border-radius: 50%; background: var(--action); color: #fff; font-size: 13px;
+}
+.hist-link { width: 100%; margin-top: 12px; font-size: 14px; }
+.sheet { position: fixed; inset: 0; z-index: 40; display: grid; align-items: end; justify-items: center; }
+.sheet-bg { position: absolute; inset: 0; background: var(--sheet-overlay); animation: sheet-fade .2s ease; }
+.sheet-p {
+  position: relative; width: min(100%, 560px); max-height: 82vh; overflow: auto; overscroll-behavior: contain;
+  padding: 8px 16px calc(18px + env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0;
+  background: linear-gradient(180deg, var(--sheet-top), var(--bg) 140px); box-shadow: 0 -10px 30px var(--sheet-shadow);
+  animation: sheet-up .28s cubic-bezier(.2, .9, .3, 1.1);
+}
+.sheet-p::before { content: ""; display: block; width: 44px; height: 5px; margin: 0 auto 6px; border-radius: 9px; background: var(--sheet-handle); }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+@keyframes sheet-fade { from { opacity: 0; } }
+.sheet-h { display: flex; align-items: center; justify-content: space-between; }
+.sheet-h h2 { margin: 0; font-size: 20px; font-weight: 900; color: var(--accent); }
+.sheet-x { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 22px; cursor: pointer; }
+.sheet-note { margin: 2px 0 10px; color: var(--mute); font-size: 13px; }
+.hist-q { width: 100%; min-height: 46px; padding: 0 14px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 16px; }
+.hist-q:focus { outline: none; border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.hists { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hist { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px; padding: 4px 4px 4px 0; border: 1px solid var(--record-border); border-radius: 18px; background: var(--card); }
+.hist.now { border-color: var(--history-current-border); background: var(--history-current-bg); }
+.hist-open { display: grid; gap: 4px; padding: 8px 4px 8px 12px; border: 0; background: none; text-align: left; cursor: pointer; border-radius: 16px; }
+.hist-open:hover { background: var(--history-hover); }
+.hist-d { display: flex; align-items: center; gap: 6px; color: var(--mute); font-size: 12px; font-weight: 800; }
+.hist-d .tag-now { padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 11px; }
+.hi { display: flex; align-items: baseline; gap: 6px; font-size: 14px; }
+.hi .n { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hi b { white-space: nowrap; }
+.hi small { color: var(--mute); font-size: 11px; white-space: nowrap; }
+.hi.win .n, .hi.win b { color: var(--accent); font-weight: 900; }
+.hi.win .n::before { content: "お得"; margin-right: 5px; padding: 0 6px; border-radius: 999px; background: var(--action); color: #fff; font-size: 10px; vertical-align: 2px; }
+.hist .x { width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--mute); font-size: 20px; cursor: pointer; }
+.hist .x:hover { background: var(--accent-soft); color: var(--accent); }
+
+/* くらべる画面：ヘッダーを細く */
+body[data-r=compare] .top { padding-block: 12px 14px; border-radius: 0 0 22px 22px; }
+body[data-r=compare] .top p { display: none; }
+body[data-r=compare] .brand img { width: 34px; height: 34px; border-radius: 11px; }
+body[data-r=compare] .top h1 { font-size: clamp(19px, 5.4vw, 23px); white-space: nowrap; }
+body[data-r=compare] .brand { gap: 8px; }
+.hist-btn { white-space: nowrap; }
+@media (max-width: 400px) { body[data-r=compare] .hist-btn { padding: 0 11px; } }
+@media (max-width: 359px) { body[data-r=compare] .hist-btn { width: 44px; padding: 0; justify-content: center; } .hist-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+body[data-r=compare] .page { padding-top: 14px; }
+.acts { justify-content: center; }
+
+/* スマホ・タブレット：結果をコンパクトに */
+@media (max-width: 939px) {
+  .wrap { gap: 14px; }
+  .res { gap: 6px; padding: 10px 14px 12px; border-radius: 22px; }
+  .res-head { grid-template-columns: minmax(0, 1fr) 50px; }
+  .res-head img { width: 50px; height: 50px; }
+  .res-k { margin-bottom: 2px; padding: 1px 9px; font-size: 11px; }
+  .res h2 { font-size: 22px; }
+  .sub { font-size: 13px; line-height: 1.45; }
+  .bars, .note, .buy-k, .buy-how, .buy-calc, .buy-lbl { display: none !important; }
+  .buy { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; padding: 6px; border-radius: 999px; }
+  .buy-row { display: contents; }
+  .buy .btn { min-height: 44px; font-size: 15px; padding-inline: 10px; }
+  .tags { gap: 18px; }
+}
+
+@media (min-width: 650px) {
+  .top { padding: 24px 22px; }
+  .page { padding: 26px 18px 32px; }
+  .home, .log { grid-template-columns: 1fr 1fr; }
+  .tags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .add { grid-column: 1/-1; }
+}
+@media (min-width: 940px) {
+  .wrap { grid-template-columns: minmax(0, 1fr) minmax(330px, 370px); }
+  .res { order: initial; position: sticky; top: 16px; }
+  .home, .wrap, .log { gap: 27px; }
+  .log { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); }
+  .home-hero { min-height: 238px; }
+  .home-hero::before { width: 245px; height: 245px; }
+  .hero-caption { right: 8px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><img data-mascot="icon" src="assets/icon.png" width="44" height="44" alt=""><h1>どっちがお得？</h1>
+      <button class="set-btn" id="setOpen" type="button" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      <button class="hist-btn" id="histOpen" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 7v5l3 2"/></svg><span class="hist-t">履歴</span></button></div>
+    <p id="topSub">価格と量を入れるだけで、単価をくらべて一番安いものを出します。</p>
+  </div>
+</header>
+
+<!-- ============ ホーム ============ -->
+<main class="page screen" id="s-home" hidden>
+  <div class="home">
+    <div class="home-main">
+      <section class="sum home-hero" aria-label="これまでのお得">
+        <div>
+        <p class="k">このアプリでお得になった金額</p>
+        <p class="big"><span id="hTotal">0</span><small>円</small></p>
+        <p class="stats"><span>今月 <b id="hMonth">0</b>円</span><span>記録 <b id="hCount">0</b>回</span></p>
+        </div>
+        <div class="hero-art"><span class="hero-caption">お得をためよう♪</span><img data-mascot="mascot" src="assets/mascot.png" alt=""></div>
+      </section>
+      <div class="go">
+        <a class="btn red" href="#compare">単価をくらべる<span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#log">お得の記録を見る<span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <section class="recent">
+      <h2>さいきんの記録</h2>
+      <ul class="recs" id="hRecent"></ul>
+      <div id="hEmpty">
+        <div class="empty-row"><img data-mascot="mascot-think" src="assets/mascot-think.png" alt=""><p class="empty">まだ記録はありません。</p></div>
+        <ol class="how">
+          <li><span><b>くらべる</b>で、商品の価格と量を入れる</span></li>
+          <li><span>一番お得な商品に「お得！」のバッジが付く</span></li>
+          <li><span>その商品を買ったら<b>「これを買った」</b>を押す</span></li>
+          <li><span>浮いたお金が、ここの<b>合計</b>にたまる</span></li>
+        </ol>
+      </div>
+      <a class="more" href="#log" id="hMore">すべての記録を見る →</a>
+    </section>
+  </div>
+</main>
+
+<!-- ============ くらべる ============ -->
+<main class="page wrap screen" id="s-compare" hidden>
+  <section class="tags" id="tags" aria-label="くらべる商品"></section>
+  <aside class="res" aria-live="polite">
+    <div class="res-head">
+      <div><p class="res-k">けっか</p><h2 id="rTitle"></h2></div>
+      <img class="result-mascot result-think" data-mascot="mascot-think" src="assets/mascot-think.png" width="72" height="72" alt=""><img class="result-mascot result-happy" data-mascot="mascot-happy" src="assets/mascot-happy.png" width="72" height="72" alt="" hidden>
+    </div>
+    <p class="sub" id="rSub"></p>
+    <div class="bars" id="bars"></div>
+    <p class="note" id="rNote"></p>
+    <div class="buy" id="buy" hidden>
+      <p class="buy-k">お得を記録する</p>
+      <p class="buy-how">お得なほうを買ったら、下のボタンを押してください。浮いたお金がホームの「合計」にたまっていきます。</p>
+      <p class="buy-calc" id="buyCalc"></p>
+      <div class="buy-row"><span class="buy-lbl">買った数</span>
+        <span class="step" role="group" aria-label="買った数"><button type="button" id="pMinus" aria-label="へらす">−</button><output id="packs">1</output><button type="button" id="pPlus" aria-label="ふやす">＋</button></span>
+      </div>
+      <button class="btn red" id="record" type="button"></button>
+    </div>
+  </aside>
+  <div class="acts">
+    <button class="btn ghost" id="copy" type="button">結果をコピー</button>
+    <button class="btn ghost" id="reset" type="button">リセット</button>
+    <span class="msg" id="msg" role="status"></span>
+  </div>
+</main>
+
+<!-- ============ きろく ============ -->
+<main class="page screen" id="s-log" hidden>
+  <div class="log">
+    <div class="log-l">
+      <section class="sum" aria-label="お得の合計">
+        <p class="k">お得になった合計</p>
+        <p class="big"><span id="lTotal">0</span><small>円</small></p>
+        <p class="stats"><span>今月 <b id="lMonth">0</b>円</span><span>記録 <b id="lCount">0</b>回</span><span>1回平均 <b id="lAvg">0</b>円</span></p>
+      </section>
+      <section class="months" aria-label="月ごとのお得">
+        <h2 style="font-size:16px;margin:0;font-weight:900">月ごとのお得（直近6か月）</h2>
+        <div class="mbars" id="mbars"></div>
+      </section>
+    </div>
+    <section class="log-history">
+      <div class="log-h"><h2>記録</h2><button class="clear" type="button" id="clearAll">すべて消す</button></div>
+      <div id="lList"></div>
+      <button class="btn ghost hist-link" type="button" data-hist>入力した内容（くらべた履歴）を見る</button>
+      <div class="empty-row" id="lEmpty"><img data-mascot="mascot-think" src="assets/mascot-think.png" alt=""><p class="empty">まだ記録はありません。<br><a href="#compare">単価をくらべる →</a></p></div>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="sheet" id="settings" hidden>
+  <div class="sheet-bg" data-close></div>
+  <section class="sheet-p" role="dialog" aria-modal="true" aria-labelledby="setT">
+    <div class="sheet-h">
+      <h2 id="setT">設定</h2>
+      <button class="sheet-x" type="button" data-close aria-label="閉じる">×</button>
+    </div>
+    <h3 class="set-k">きせかえ</h3>
+    <div class="themes" role="radiogroup" aria-label="きせかえ">
+      <button class="theme-card" type="button" role="radio" data-theme-pick="cat">
+        <img src="assets/mascot.png" alt=""><span class="theme-n">三毛ネコ</span><span class="theme-sw sw-cat" aria-hidden="true"></span><span class="theme-c">ピンク</span>
+      </button>
+      <button class="theme-card" type="button" role="radio" data-theme-pick="dog">
+        <img src="assets/dog/mascot.png" alt=""><span class="theme-n">ボーダーコリー</span><span class="theme-sw sw-dog" aria-hidden="true"></span><span class="theme-c">ブルー</span>
+      </button>
+    </div>
+  </section>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <section class="sheet-p" role="dialog" aria-modal="true" aria-labelledby="sheetT">
+    <div class="sheet-h">
+      <h2 id="sheetT">くらべた履歴</h2>
+      <button class="sheet-x" type="button" data-close aria-label="閉じる">×</button>
+    </div>
+    <p class="sheet-note">入力した内容は自動で保存されます。タップすると、その内容をもう一度ひらけます。</p>
+    <input class="hist-q" id="histQ" type="search" placeholder="商品名でさがす" aria-label="商品名でさがす">
+    <ul class="hists" id="histList"></ul>
+    <div class="empty-row" id="histEmpty"><img data-mascot="mascot-think" src="assets/mascot-think.png" alt=""><p class="empty" id="histEmptyT"></p></div>
+  </section>
+</div>
+
+<nav class="nav" aria-label="画面の切りかえ">
+  <a href="#home" data-r="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>ホーム</a>
+  <a href="#compare" data-r="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 21h14M4 7h16M4 7l-2.5 6a3 3 0 0 0 5 0zM20 7l-2.5 6a3 3 0 0 0 5 0z"/></svg>くらべる</a>
+  <a href="#log" data-r="log"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 7.5L12 12l3.5-4.5M8 12.5h8M8 15.5h8M12 12v6"/></svg>きろく</a>
+</nav>
+
+<script>
+{
+const UNITS={g:{f:'w',k:1},kg:{f:'w',k:1000},ml:{f:'v',k:1},L:{f:'v',k:1000},m:{f:'m',k:1},'個':{f:'個',k:1},'枚':{f:'枚',k:1},'本':{f:'本',k:1},'ロール':{f:'ロール',k:1},'回分':{f:'回分',k:1}};
+const BASE={w:[100,'100gあたり'],v:[100,'100mlあたり'],m:[1,'1mあたり']};
+const baseOf=f=>BASE[f]||[1,'1'+f+'あたり'];
+const LETTERS='ABCDEF';
+const KEY='otoku-v1',LOGKEY='otoku-log-v1';
+const SAMPLE={tax:'8',items:[
+  {name:'お茶 2L',price:'178',qty:'2',unit:'L',count:'1',disc:'',taxEx:false},
+  {name:'お茶 500ml 6本',price:'498',qty:'500',unit:'ml',count:'6',disc:'',taxEx:false}]};
+const blank=()=>({name:'',price:'',qty:'',unit:'g',count:'1',disc:'',taxEx:false});
+const load=(k)=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+let st=load(KEY);
+const fresh=!st||!Array.isArray(st.items)||!st.items.length;
+if(fresh)st=JSON.parse(JSON.stringify(SAMPLE));
+let log=load(LOGKEY);if(!Array.isArray(log))log=[];
+
+const $=id=>document.getElementById(id);
+const tagsEl=$('tags');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(/[,，]/g,'').replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)));return isFinite(n)?n:NaN};
+const fmt=n=>{const d=n<10?2:n<1000?1:0;return n.toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d})};
+const yen=n=>Math.round(n).toLocaleString('ja-JP');
+const label=(it,i)=>it.name.trim()||LETTERS[i];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const saveLog=()=>{try{localStorage.setItem(LOGKEY,JSON.stringify(log))}catch(e){}};
+const monthKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+
+/* ---------- 画面の切りかえ ---------- */
+const SUBS={home:'価格と量を入れるだけで、単価をくらべて一番安いものを出します。',compare:'価格と量を入れるだけで、単価をくらべて一番安いものを出します。',log:'お得なほうを選んで、これだけ節約できました。'};
+function route(){
+  let r=location.hash.slice(1);if(!SUBS[r])r='home';
+  document.querySelectorAll('.screen').forEach(s=>s.hidden=s.id!=='s-'+r);
+  document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.r===r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $('topSub').textContent=SUBS[r];
+  document.body.dataset.r=r;
+  $('toast').classList.remove('on');
+  if(r==='home'||r==='log')renderStats();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ---------- くらべる ---------- */
+function tagHTML(it,i){
+  const opts=Object.keys(UNITS).map(u=>`<option${u===it.unit?' selected':''}>${u}</option>`).join('');
+  return `<article class="tag" data-i="${i}">
+  <div class="tag-h"><span class="lab">${LETTERS[i]}</span>
+    <input class="nm" data-k="name" value="${esc(it.name)}" placeholder="商品名（なくてもOK）" aria-label="${LETTERS[i]}の商品名">
+    ${st.items.length>2?`<button class="del" type="button" data-del="${i}" aria-label="${LETTERS[i]}を削除">×</button>`:''}
+  </div>
+  <div class="body">
+    <label class="f price">価格<span class="box"><input data-k="price" inputmode="decimal" value="${esc(it.price)}" placeholder="0"><em>円</em></span></label>
+    <label class="f">内容量<span class="box"><input data-k="qty" inputmode="decimal" value="${esc(it.qty)}" placeholder="0"><select data-k="unit" aria-label="単位">${opts}</select></span></label>
+    <label class="f">入数<span class="box"><input data-k="count" inputmode="decimal" value="${esc(it.count)}" placeholder="1"><em>こ</em></span></label>
+    <label class="f">値引き<span class="box"><input data-k="disc" inputmode="decimal" value="${esc(it.disc)}" placeholder="0"><em>%引</em></span></label>
+    <div class="foot">
+      <label class="chk"><input type="checkbox" data-k="taxEx"${it.taxEx?' checked':''}>税抜の価格</label>
+      <div class="up"><small class="ul"></small><b class="uv">―</b><small>円</small></div>
+    </div>
+    <button class="tbuy" type="button" data-buy>これを買った → お得を記録</button>
+  </div>
+  <span class="badge">お得！</span>
+</article>`;
+}
+
+function build(){
+  tagsEl.innerHTML='<div class="tbar" id="tbar">'
+    +(fresh&&!st.touched?'<p class="sample" id="sample">例として「お茶」を入れてあります。数字を書きかえて使ってください。</p>':'<span></span>')
+    +`<label class="tax">税抜価格の税率 <select id="taxRate"><option value="8"${st.tax==='8'?' selected':''}>8%（食品など）</option><option value="10"${st.tax==='10'?' selected':''}>10%（日用品など）</option></select></label></div>`
+    +st.items.map(tagHTML).join('')
+    +(st.items.length<6?'<button class="add" type="button" id="add">＋ 商品を追加</button>':'');
+  calc();
+}
+
+/* ---------- くらべた履歴（自動保存） ---------- */
+const HISTKEY='otoku-hist-v1',HISTMAX=60;
+let hist=load(HISTKEY);if(!Array.isArray(hist))hist=[];
+const saveHistStore=()=>{try{localStorage.setItem(HISTKEY,JSON.stringify(hist))}catch(e){}};
+let histT;
+function queueHist(){clearTimeout(histT);histT=setTimeout(saveHist,1200)}
+function saveHist(){
+  clearTimeout(histT);
+  if(!st.touched)return;                       // 最初のお茶の例は保存しない
+  const filled=evalItems(st.items,st.tax).filter(r=>r.ok).length;
+  if(filled<2)return;                          // 2つ以上そろったら保存
+  if(st.fromSig&&st.fromSig===JSON.stringify([st.items,st.tax]))return; // 履歴から開いて、まだ変えていない
+  if(!st.histId){st.histId='h'+Date.now().toString(36);delete st.fromSig;save()}
+  const e={id:st.histId,at:new Date().toISOString(),tax:st.tax,items:JSON.parse(JSON.stringify(st.items))};
+  const old=hist.findIndex(h=>h.id===e.id);
+  if(old>=0){
+    if(JSON.stringify(hist[old].items)===JSON.stringify(e.items)&&hist[old].tax===e.tax)return;
+    hist.splice(old,1);
+  }
+  hist.unshift(e);hist=hist.slice(0,HISTMAX);saveHistStore();
+}
+
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveHist()});
+
+/* ---------- きせかえ ---------- */
+const THEMES={cat:{dir:'assets/',color:'#ff7790'},dog:{dir:'assets/dog/',color:'#4f8cff'}};
+let theme=document.documentElement.dataset.theme==='dog'?'dog':'cat';
+const mascotSrc=name=>THEMES[theme].dir+name+'.png';
+function applyTheme(t){
+  theme=THEMES[t]?t:'cat';
+  if(theme==='cat')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme;
+  document.querySelectorAll('[data-mascot]').forEach(img=>img.src=mascotSrc(img.dataset.mascot));
+  const tm=document.querySelector('.toast img');if(tm)tm.src=mascotSrc('mascot-happy');
+  $('favicon').href=$('touchIcon').href=mascotSrc('icon');
+  $('themeColor').content=THEMES[theme].color;
+  document.querySelectorAll('[data-theme-pick]').forEach(b=>b.setAttribute('aria-checked',b.dataset.themePick===theme));
+}
+let setBack=null;
+$('setOpen').addEventListener('click',()=>{setBack=document.activeElement;$('settings').hidden=false;document.body.style.overflow='hidden';$('settings').querySelector('.sheet-x').focus()});
+function closeSettings(){$('settings').hidden=true;document.body.style.overflow='';if(setBack&&setBack.focus)setBack.focus()}
+$('settings').addEventListener('click',e=>{
+  if(e.target.closest('[data-close]')){closeSettings();return}
+  const p=e.target.closest('[data-theme-pick]');
+  if(p){applyTheme(p.dataset.themePick);try{localStorage.setItem('otoku-theme',theme)}catch(err){}}
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settings').hidden)closeSettings()});
+applyTheme(theme);
+
+function histHTML(h){
+  const rows=evalItems(h.items,h.tax),ok=rows.filter(r=>r.ok);
+  const same=new Set(ok.map(r=>r.f)).size===1;
+  const best=same&&ok.length>1?ok.reduce((a,b)=>b.unit<a.unit?b:a):null;
+  const d=new Date(h.at);
+  const when=`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;
+  const items=h.items.map((it,i)=>{
+    const r=rows[i];
+    return `<span class="hi${best&&r===best?' win':''}"><span class="n">${esc(label(it,i))}</span>${r.ok?`<b>${fmt(r.unit)}円</b><small>${baseOf(r.f)[1].replace('あたり','')}</small>`:'<small>未入力</small>'}</span>`;
+  }).join('');
+  const now=h.id===st.histId;
+  return `<li class="hist${now?' now':''}"><button class="hist-open" type="button" data-open="${h.id}"><span class="hist-d">${when}${now?'<span class="tag-now">いま開いている</span>':''}</span>${items}</button><button class="x" type="button" data-hrm="${h.id}" aria-label="この履歴を消す">×</button></li>`;
+}
+function renderHist(){
+  const q=$('histQ').value.trim().toLowerCase();
+  const list=q?hist.filter(h=>h.items.some(it=>it.name.toLowerCase().includes(q))):hist;
+  $('histList').innerHTML=list.map(histHTML).join('');
+  $('histEmpty').hidden=list.length>0;
+  $('histEmptyT').textContent=hist.length?'見つかりませんでした。':'まだ履歴はありません。2つ以上の商品を入力すると、自動で保存されます。';
+}
+let sheetBack=null;
+function openHist(){
+  saveHist();sheetBack=document.activeElement;
+  $('histQ').value='';renderHist();$('sheet').hidden=false;document.body.style.overflow='hidden';
+  $('sheet').querySelector('.sheet-x').focus();
+}
+function closeHist(){
+  $('sheet').hidden=true;document.body.style.overflow='';
+  if(sheetBack&&sheetBack.focus)sheetBack.focus();
+}
+$('histOpen').addEventListener('click',openHist);
+document.querySelector('[data-hist]').addEventListener('click',openHist);
+$('histQ').addEventListener('input',renderHist);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeHist()});
+$('sheet').addEventListener('click',e=>{
+  if(e.target.closest('[data-close]')){closeHist();return}
+  const rm=e.target.closest('[data-hrm]');
+  if(rm){
+    if(!confirm('この履歴を消しますか？'))return;
+    hist=hist.filter(h=>h.id!==rm.dataset.hrm);saveHistStore();
+    if(st.histId===rm.dataset.hrm){st.histId=null;save()}
+    renderHist();return;
+  }
+  const op=e.target.closest('[data-open]');
+  if(op){
+    const h=hist.find(x=>x.id===op.dataset.open);if(!h)return;
+    // 開いた履歴はそのまま残し、書きかえたら新しい履歴として保存する
+    const items=JSON.parse(JSON.stringify(h.items));
+    st={tax:h.tax,items,touched:true,histId:null,fromSig:JSON.stringify([items,h.tax])};
+    packs=1;recordedSig='';save();
+    closeHist();location.hash='#compare';build();window.scrollTo(0,0);
+    $('msg').textContent='履歴からひらきました';
+  }
+});
+
+let packs=1,pending=null,recordedSig='';
+const sig=()=>JSON.stringify([st.items,st.tax,packs]);
+
+function evalItems(items,taxPct){
+  const tax=+taxPct/100;
+  return items.map((it,i)=>{
+    const p=num(it.price),q=num(it.qty),c=num(it.count||1)||1,d=num(it.disc)||0,u=UNITS[it.unit];
+    if(!u||!(p>0&&q>0&&c>0))return {i,ok:false};
+    const eff=p*(1-Math.min(Math.max(d,0),100)/100)*(it.taxEx?1+tax:1);
+    const total=q*u.k*c,[b]=baseOf(u.f);
+    return {i,ok:true,f:u.f,eff,total,unit:eff/total*b};
+  });
+}
+function calc(){
+  // 税率の選択は「税抜の価格」にチェックがあるときだけ出す
+  const anyEx=st.items.some(it=>it.taxEx);
+  $('taxRate').closest('.tax').hidden=!anyEx;
+  $('tbar').hidden=!anyEx&&!$('sample');
+  const rows=evalItems(st.items,st.tax);
+  queueHist();
+  const ok=rows.filter(r=>r.ok);
+  const fams=[...new Set(ok.map(r=>r.f))];
+  const tagEls=tagsEl.querySelectorAll('.tag');
+  tagEls.forEach((el,k)=>{
+    const r=rows[k];el.classList.remove('win');
+    el.querySelector('.ul').textContent=r.ok?baseOf(r.f)[1]:'';
+    el.querySelector('.uv').textContent=r.ok?fmt(r.unit):'―';
+  });
+  const T=$('rTitle'),S=$('rSub'),B=$('bars'),N=$('rNote');
+  B.innerHTML='';N.textContent='';pending=null;$('buy').hidden=true;
+  const resultMascot=document.querySelector('.result-think');
+  const winnerMascot=document.querySelector('.result-happy');
+  winnerMascot.hidden=true;
+  resultMascot.hidden=ok.length>=2&&fams.length===1;
+  if(ok.length<2){T.textContent='入力まち';S.textContent='2つ以上の商品に、価格と内容量を入れてください。';return}
+  if(fams.length>1){T.textContent='くらべられません';S.textContent='単位の種類がちがいます（gとmlなど）。同じ種類の単位にそろえてください。';return}
+  const [b,bl]=baseOf(fams[0]);
+  const sorted=[...ok].sort((a,b)=>a.unit-b.unit);
+  const best=sorted[0],worst=sorted[sorted.length-1],second=sorted[1];
+  const tie=(second.unit-best.unit)/second.unit<0.005;
+  const bn=label(st.items[best.i],best.i);
+  if(tie){
+    T.textContent='ほぼ同じ';
+    S.textContent=`${bl} の差は ${fmt(second.unit-best.unit)}円。どちらを選んでも変わりません。`;
+  }else{
+    T.innerHTML=`<span class="w">${esc(bn)}</span> がお得`;
+    const sn=label(st.items[second.i],second.i);
+    const pct=Math.round((second.unit-best.unit)/second.unit*100);
+    S.textContent=`${sn}より ${bl} ${fmt(second.unit-best.unit)}円安い（約${pct}%おトク）`;
+    const save2=(second.unit-best.unit)/b*second.total;
+    if(save2>=1)N.textContent=`${sn} 1つ分と同じ量を${bn}で買うと、約${yen(save2)}円の節約になります。`;
+    tagEls[best.i].classList.add('win');
+    winnerMascot.hidden=false;
+    // 買った記録：お得な商品を買った量 × 2番目との単価差
+    const per=(second.unit-best.unit)/b*best.total;
+    pending={name:bn,vs:sn,unitLabel:bl,bestUnit:best.unit,vsUnit:second.unit,perPack:per,price:best.eff};
+    renderBuy();
+  }
+  B.innerHTML=sorted.map(r=>`<div class="bar${!tie&&r===best?' win':''}"><span class="n">${esc(label(st.items[r.i],r.i))}</span><span class="t"><i style="width:${(r.unit/worst.unit*100).toFixed(1)}%"></i></span><span class="v">${fmt(r.unit)}円</span></div>`).join('');
+}
+
+function renderBuy(){
+  if(!pending)return;
+  const amt=pending.perPack*packs,done=recordedSig===sig();
+  $('buy').hidden=false;$('packs').textContent=packs;$('pMinus').disabled=packs<=1;
+  const btn=$('record');btn.disabled=done||amt<0.5;
+  btn.textContent=done?'記録しました ✓':`買った！ +${yen(amt)}円`;
+  $('buyCalc').innerHTML=`${esc(pending.vs)}より ${esc(pending.unitLabel)} ${fmt(pending.vsUnit-pending.bestUnit)}円安い × ${packs}つ分 ＝ <b>${yen(amt)}円 お得</b>`;
+  tagsEl.querySelectorAll('[data-buy]').forEach(b=>{b.disabled=btn.disabled;b.textContent=done?'記録しました ✓':`これを買った → +${yen(amt)}円を記録`});
+}
+let toastT;
+function toast(html){
+  const t=$('toast');t.innerHTML=html;t.classList.add('on');
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),5000);
+}
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+function celebrate(btn,amt){
+  if(!btn||calm.matches)return;
+  btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');
+  setTimeout(()=>btn.classList.remove('pop'),600);
+  const r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const kinds=['coin','coin','coin','heart','star'];
+  for(let k=0;k<16;k++){
+    const el=document.createElement('span'),kind=kinds[k%kinds.length];
+    el.className='fx '+kind;el.textContent=kind==='coin'?'¥':kind==='heart'?'♥':'★';
+    document.body.appendChild(el);
+    const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.3,d=70+Math.random()*90;
+    const dx=Math.cos(a)*d,dy=Math.sin(a)*d,rot=(Math.random()-.5)*540;
+    const at=(x,y)=>`translate(${x-11}px,${y-11}px)`;
+    el.animate([
+      {transform:`${at(cx,cy)} scale(.3)`,opacity:1},
+      {transform:`${at(cx+dx*.8,cy+dy*.8)} scale(1.1) rotate(${rot*.6}deg)`,opacity:1,offset:.45},
+      {transform:`${at(cx+dx,cy+dy+60)} scale(.8) rotate(${rot}deg)`,opacity:0}
+    ],{duration:900+Math.random()*350,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>el.remove();
+  }
+  const t=document.createElement('span');t.className='fx amt';t.textContent=`+${yen(amt)}円`;
+  document.body.appendChild(t);
+  const w=t.offsetWidth/2,h=t.offsetHeight/2;
+  t.animate([
+    {transform:`translate(${cx-w}px,${cy-h}px) scale(.4)`,opacity:0},
+    {transform:`translate(${cx-w}px,${cy-h-40}px) scale(1.2)`,opacity:1,offset:.3},
+    {transform:`translate(${cx-w}px,${cy-h-70}px) scale(1)`,opacity:1,offset:.7},
+    {transform:`translate(${cx-w}px,${cy-h-100}px) scale(.9)`,opacity:0}
+  ],{duration:1300,easing:'ease-out'}).onfinish=()=>t.remove();
+}
+function doRecord(btn){
+  if(!pending)return;
+  const amt=Math.round(pending.perPack*packs);if(amt<1||recordedSig===sig())return;
+  celebrate(btn,amt);
+  const rec={id:Date.now().toString(36),at:new Date().toISOString(),name:pending.name,vs:pending.vs,unitLabel:pending.unitLabel,bestUnit:pending.bestUnit,vsUnit:pending.vsUnit,packs,saved:amt};
+  saveHist();log.unshift(rec);saveLog();recordedSig=sig();renderBuy();
+  toast(`<img src="${mascotSrc('mascot-happy')}" alt=""><p><b>+${yen(amt)}円</b> お得を記録しました！</p><p style="font-weight:500">これまでの合計 ${yen(total())}円</p><div><a href="#home">ホームで見る</a><button type="button" data-undo="${rec.id}">取り消す</button></div>`);
+}
+
+tagsEl.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='taxRate'){st.tax=t.value;save();calc();return}
+  const k=t.dataset.k,el=t.closest('.tag');if(!k||!el)return;
+  st.items[+el.dataset.i][k]=t.type==='checkbox'?t.checked:t.value;st.touched=true;save();calc();
+});
+tagsEl.addEventListener('click',e=>{
+  const bb=e.target.closest('[data-buy]');
+  if(bb){doRecord(bb);return}
+  const d=e.target.closest('[data-del]');
+  if(d){st.items.splice(+d.dataset.del,1);st.touched=true;save();build();return}
+  if(e.target.closest('#add')){st.items.push(blank());st.touched=true;save();build();
+    const ins=tagsEl.querySelectorAll('.tag');ins[ins.length-1].querySelector('[data-k=price]').focus();}
+});
+$('pMinus').addEventListener('click',()=>{if(packs>1){packs--;renderBuy()}});
+$('pPlus').addEventListener('click',()=>{if(packs<99){packs++;renderBuy()}});
+$('record').addEventListener('click',()=>doRecord($('record')));
+$('toast').addEventListener('click',e=>{
+  const u=e.target.closest('[data-undo]');
+  if(u){log=log.filter(r=>r.id!==u.dataset.undo);saveLog();recordedSig='';renderBuy();renderStats();
+    toast('<p>記録を取り消しました</p>');return}
+  if(e.target.closest('a'))$('toast').classList.remove('on');
+});
+$('reset').addEventListener('click',()=>{saveHist();const kept=!!st.histId;st={tax:st.tax,items:[blank(),blank()],touched:true};packs=1;save();build();$('msg').textContent=kept?'リセットしました（前の内容は履歴にあります）':'リセットしました';
+  tagsEl.querySelector('[data-k=price]').focus()});
+$('copy').addEventListener('click',async()=>{
+  const lines=[$('rTitle').textContent,$('rSub').textContent,$('rNote').textContent].filter(Boolean);
+  [...$('bars').children].forEach(b=>lines.push('・'+b.querySelector('.n').textContent+' '+b.querySelector('.v').textContent));
+  try{await navigator.clipboard.writeText(lines.join('\n'));$('msg').textContent='コピーしました'}catch(e){$('msg').textContent='コピーできませんでした'}
+});
+
+/* ---------- 記録・合計 ---------- */
+const total=()=>log.reduce((s,r)=>s+r.saved,0);
+function recHTML(r,canDel){
+  const d=new Date(r.at);
+  return `<li class="rec${canDel?' rm':''}">
+    <span class="d">${d.getMonth()+1}月<b>${d.getDate()}</b></span>
+    <span class="t"><b>${esc(r.name)}${r.packs>1?` ×${r.packs}`:''}</b><small>${esc(r.vs)}より ${esc(r.unitLabel)} ${fmt(r.vsUnit-r.bestUnit)}円安い</small></span>
+    <span class="s">+${yen(r.saved)}円</span>
+    ${canDel?`<button class="x" type="button" data-rm="${r.id}" aria-label="この記録を消す">×</button>`:''}
+  </li>`;
+}
+function renderStats(){
+  const now=new Date(),mk=monthKey(now),tot=total();
+  const month=log.filter(r=>monthKey(new Date(r.at))===mk).reduce((s,r)=>s+r.saved,0);
+  $('hTotal').textContent=$('lTotal').textContent=yen(tot);
+  $('hMonth').textContent=$('lMonth').textContent=yen(month);
+  $('hCount').textContent=$('lCount').textContent=log.length;
+  $('lAvg').textContent=log.length?yen(tot/log.length):'0';
+  // ホーム：最新3件
+  $('hRecent').innerHTML=log.slice(0,3).map(r=>recHTML(r,false)).join('');
+  $('hEmpty').hidden=log.length>0;$('hMore').hidden=log.length<=3;
+  // 月ごとの棒
+  const ms=[];for(let k=5;k>=0;k--){const d=new Date(now.getFullYear(),now.getMonth()-k,1);ms.push({k:monthKey(d),m:d.getMonth()+1,v:0})}
+  log.forEach(r=>{const m=ms.find(x=>x.k===monthKey(new Date(r.at)));if(m)m.v+=r.saved});
+  const mx=Math.max(1,...ms.map(m=>m.v));
+  $('mbars').innerHTML=ms.map(m=>`<div class="mb${m.k===mk?' now':''}"><span class="v">${m.v?yen(m.v):''}</span><span class="c"><i style="height:${(m.v/mx*100).toFixed(1)}%"></i></span><span class="m">${m.m}月</span></div>`).join('');
+  // 一覧（月ごと）
+  const groups=[];log.forEach(r=>{const d=new Date(r.at),k=monthKey(d);let g=groups[groups.length-1];if(!g||g.k!==k){g={k,y:d.getFullYear(),m:d.getMonth()+1,items:[],sum:0};groups.push(g)}g.items.push(r);g.sum+=r.saved});
+  $('lList').innerHTML=groups.map(g=>`<p class="mon"><span>${g.y}年${g.m}月</span><span>+${yen(g.sum)}円</span></p><ul class="recs">${g.items.map(r=>recHTML(r,true)).join('')}</ul>`).join('');
+  $('lEmpty').hidden=log.length>0;$('clearAll').hidden=!log.length;
+}
+$('lList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-rm]');if(!b)return;
+  if(!confirm('この記録を消しますか？'))return;
+  log=log.filter(r=>r.id!==b.dataset.rm);saveLog();renderStats();
+});
+$('clearAll').addEventListener('click',()=>{
+  if(!confirm('すべての記録を消しますか？元にもどせません。'))return;
+  log=[];saveLog();renderStats();
+});
+
+build();route();
+}
+</script>
+</body>
+</html>
