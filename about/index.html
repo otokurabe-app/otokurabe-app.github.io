@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>おトクらべとは？｜無料の単価比較アプリの使い方・できること</title>
+  <meta name="description" content="おトクらべは、スーパーの値札にある価格と量から、100g・100mlあたりの値段を比べられる無料の単価比較アプリです。最大6商品を比較でき、買い物で浮いた金額も記録できます。登録不要で、ブラウザからすぐ使えます。">
+  <link rel="canonical" href="https://otokurabe-app.github.io/about/">
+  <meta name="theme-color" content="#ff7790">
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="おトクらべ">
+  <meta property="og:title" content="おトクらべとは？｜無料の単価比較アプリの使い方・できること">
+  <meta property="og:description" content="価格と量を入れるだけで、どっちがお得かすぐわかる。スーパーで使える、無料・登録不要の単価比較アプリです。">
+  <meta property="og:url" content="https://otokurabe-app.github.io/about/">
+  <meta property="og:image" content="https://otokurabe-app.github.io/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fff7f1;
+      --card: #fffdf9;
+      --ink: #502d38;
+      --mute: #75515c;
+      --line: #efd2cb;
+      --accent: #9e294d;
+      --accent-soft: #ffe5e8;
+      --header-gradient: linear-gradient(125deg, #ff6f91, #ff8a7a);
+      --action: linear-gradient(120deg, #a72d53, #ac3b48);
+      --summary-gradient: linear-gradient(145deg, #fff4de, #ffe1e7);
+      --dots: radial-gradient(circle, #fff8edb0 1px, transparent 1.6px) 0 0 / 13px 13px;
+      --shadow: 0 8px 24px #873b4e13;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at top, #ffefea, transparent 48rem), var(--bg);
+      color: var(--ink);
+      font: 500 1rem/1.75 "M PLUS Rounded 1c", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    :focus-visible { outline: 3px solid #6b2040; outline-offset: 4px; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 {
+      line-height: 1.35;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+    .heading-phrase { display: inline-block; max-width: 100%; }
+    h1 { font-size: clamp(1.95rem, 5.8vw, 3.7rem); font-weight: 900; }
+    h2 { font-size: clamp(1.55rem, 4vw, 2.3rem); font-weight: 900; }
+    h3 { font-size: 1.12rem; font-weight: 800; }
+    .wrap { width: min(100% - 36px, 1040px); margin-inline: auto; }
+    .top {
+      background: radial-gradient(circle at 88% -64px, #fff0c88c 0 125px, transparent 126px),
+        radial-gradient(circle at 5% 110%, #ffca9d9c 0 60px, transparent 61px),
+        var(--dots), var(--header-gradient);
+      border-radius: 0 0 26px 26px;
+    }
+    .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-block: 12px; }
+    .brand { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+    .brand img { width: clamp(120px, 38vw, 172px); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 15px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--action);
+      color: white;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+    .btn:hover { text-decoration: underline; }
+    .btn.red { box-shadow: 0 4px 9px #9e294d30; }
+    .btn.ghost { background: var(--card); color: var(--accent); border-color: var(--line); font-size: .85rem; }
+    .btn.large { min-height: 54px; padding-inline: 24px; }
+    .hero { display: grid; gap: 30px; align-items: center; padding-block: 42px 48px; }
+    .hero h1 span { display: block; color: var(--accent); }
+    .hero p { max-width: 31em; margin-block: 16px 22px; }
+    .hero .note { margin: 9px 0 0; color: var(--mute); font-size: .82rem; font-weight: 700; }
+    .hero-art { position: relative; isolation: isolate; padding: 12px 14% 12px 0; }
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 9% 0;
+      border: 1px solid #f6c6ba;
+      border-radius: 46% 54% 52% 48% / 47% 43% 57% 53%;
+      background: var(--dots), linear-gradient(145deg, #ffc4d5, #ffdcae);
+    }
+    .phone {
+      width: min(100%, 216px);
+      margin-inline: auto;
+      padding: 5px;
+      border: 1px solid #a37983;
+      border-radius: 20px;
+      background: #553a46;
+      box-shadow: 0 10px 22px #65364b26;
+    }
+    .phone img { width: 100%; border-radius: 14px; }
+    .hero-art .phone { width: clamp(174px, 58%, 245px); border-radius: 24px; }
+    .hero-art .phone img { border-radius: 18px; }
+    .hero-cat { position: absolute; bottom: 4%; right: 0; width: 36%; max-width: 164px; filter: drop-shadow(0 6px 7px #65364b22); }
+    section + section { margin-top: 54px; }
+    .hero + section { margin-top: 0; }
+    .section-title { text-align: center; margin-bottom: 20px; }
+    .section-title p { margin-top: 7px; color: var(--mute); }
+    .features, .steps { display: grid; gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); }
+    .feature { display: grid; align-content: start; gap: 10px; padding: 20px; }
+    .feature-icon {
+      display: grid;
+      place-items: center;
+      width: 47px;
+      height: 47px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .feature:nth-child(2) .feature-icon { color: #805012; background: #fff0ce; }
+    .feature:nth-child(3) .feature-icon { color: #244e96; background: #e4efff; }
+    .feature-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .feature p, .step p { color: var(--mute); font-size: .94rem; }
+    .steps { list-style: none; margin: 0; padding: 0; }
+    .step { display: flex; flex-direction: column; gap: 9px; padding: 19px; }
+    .step h3 { display: flex; align-items: center; gap: 9px; }
+    .step-number {
+      flex: 0 0 32px;
+      display: grid;
+      place-items: center;
+      height: 32px;
+      border-radius: 50%;
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .step .phone { margin-top: auto; }
+    .step p { padding-bottom: 5px; }
+    .step-zoom {
+      position: relative;
+      width: min(100%, 390px);
+      margin: auto;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 0 0 1px var(--line), var(--shadow);
+    }
+    /* Crop coordinates are based on the 780 × 1540 source image. */
+    .step-zoom.input { aspect-ratio: 780 / 506; --crop-offset: -49.74026%; }
+    .step-zoom.result { aspect-ratio: 780 / 362; --crop-offset: -10.38961%; }
+    .step-zoom img {
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      transform: translateY(var(--crop-offset));
+    }
+    .themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .theme { padding: 13px 8px 17px; border-radius: 24px; background: var(--dots), var(--summary-gradient); border: 1px solid var(--line); }
+    .theme.dog { color: #173456; background: var(--dots), linear-gradient(145deg, #f3fbff, #daecff); border-color: #c8dcef; }
+    .theme h3 { text-align: center; font-size: clamp(.9rem, 3.4vw, 1.15rem); }
+    .theme-preview { position: relative; max-width: 272px; margin: 12px auto 0; padding-right: 19%; }
+    .theme-preview .phone { max-width: 163px; }
+    .theme-pet { position: absolute; right: 0; bottom: 0; width: 45%; filter: drop-shadow(0 4px 6px #5b3a4825); }
+    .faq { max-width: 750px; margin-inline: auto; }
+    details + details { margin-top: 9px; }
+    details.card { border-radius: 17px; }
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 52px;
+      padding: 10px 15px;
+      cursor: pointer;
+      list-style: none;
+      font-weight: 800;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: ""; flex: 0 0 8px; height: 8px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); margin: 0 4px 4px 0; }
+    details[open] summary::after { transform: rotate(225deg); margin-bottom: -4px; }
+    .answer { padding: 0 15px 15px; color: var(--mute); }
+    .answer p + p { margin-top: 8px; }
+    .closing {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 3px 24px;
+      padding: 23px 14px 28px;
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      background: var(--dots), var(--summary-gradient);
+      text-align: center;
+    }
+    .closing img { width: clamp(86px, 18vw, 145px); }
+    .closing .btn { margin-top: 14px; }
+    footer { margin-top: 38px; padding: 18px 0 26px; border-top: 1px solid var(--line); text-align: center; color: var(--mute); font-size: .82rem; }
+    footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 12px; margin-bottom: 9px; }
+    footer a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 5px; font-weight: 700; }
+    .copyright { margin-top: 10px; }
+    @media (max-width: 719px) {
+      .hero { gap: 24px; padding-block: 36px 40px; }
+      section + section { margin-top: 44px; }
+      .section-title { margin-bottom: 16px; }
+      .step { padding: 16px; }
+      .step .phone { max-width: 184px; }
+      .theme-preview { max-width: 148px; margin-top: 10px; }
+    }
+    @media (min-width: 720px) {
+      .hero { grid-template-columns: 1.15fr 1fr; gap: 36px; padding-block: 52px 60px; }
+      .features, .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+      .themes { gap: 18px; }
+      .theme { padding: 19px; }
+      section + section { margin-top: 68px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-cat { animation: float 4s ease-in-out 2; }
+      @keyframes float { 50% { transform: translateY(-5px); } }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../"><img src="../assets/logo.webp" width="423" height="120" alt="おトクらべ"></a>
+      <a class="btn ghost" href="../#compare">アプリをひらく</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1><span>どっちがお得？</span>が、すぐわかる。</h1>
+        <p>スーパーの値札を見ながら、価格と量を入れるだけ。100gあたり・100mlあたりの値段を計算して、一番お得な商品を教えてくれる単価比較アプリです。無料で、登録もいりません。</p>
+        <a class="btn red large" href="../#compare">さっそく使ってみる（無料）</a>
+        <p class="note">インストール不要・ブラウザですぐ使えます</p>
+      </div>
+      <figure class="hero-art">
+        <div class="phone"><img src="img/screen-compare.webp" width="390" height="770" loading="lazy" alt="単価の比較結果。お茶 2L がお得と表示され、買った！ボタンと楽天市場へのリンクが並ぶ画面"></div>
+        <img class="hero-cat" src="../assets/mascot-happy.webp" width="150" height="150" alt="画面のそばから顔をのぞかせる三毛猫">
+      </figure>
+    </section>
+
+    <section>
+      <div class="section-title"><h2>おトクらべでできること</h2></div>
+      <div class="features">
+        <article class="card feature">
+          <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8m-8 5h1m6 0h1m-8 4h1m6 0h1"/></svg></span>
+          <h3>単価をかんたん比較</h3>
+          <p>最大6商品まで。g・kg・ml・L・個・枚・本・ロール・m・回分に対応しています。まとめ買いの入数や、値引き（%引き）、税抜表示（8%・10%）も入力できます。</p>
+        </article>
+        <article class="card feature">
+          <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-3m5 3V9m5 7V6"/></svg></span>
+          <h3><span class="heading-phrase">お得をためて、</span><wbr><span class="heading-phrase">うれしくなる</span></h3>
+          <p>「買った！」を押すと、買い物で浮いたお金を記録できます。合計と月ごとのグラフで、どれだけ節約できたかがわかります。</p>
+        </article>
+        <article class="card feature">
+          <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="m9 11 2 2 4-4m-4 9h2"/></svg></span>
+          <h3><span class="heading-phrase">お店で電波がなくても</span><wbr><span class="heading-phrase">使える</span></h3>
+          <p>一度ひらいておけば、オフラインでも使えます。ホーム画面に追加すると、アイコンをタップするだけでひらけます。</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title"><h2><span class="heading-phrase">使い方は、</span><wbr><span class="heading-phrase">かんたん3ステップ</span></h2></div>
+      <ol class="steps" role="list">
+        <li class="card step">
+          <h3><span class="step-number" aria-hidden="true">1</span>値札の価格と量を入れる</h3>
+          <p>比べたい商品の価格と、袋やボトルに書いてある量を入力します。</p>
+          <div class="step-zoom input"><img src="img/screen-compare.webp" width="390" height="770" loading="lazy" alt="お茶 2L の価格178円、内容量2L、入数、値引きの入力欄"></div>
+        </li>
+        <li class="card step">
+          <h3><span class="step-number" aria-hidden="true">2</span>「お得！」マークを確認</h3>
+          <p>単価が一番安い商品に「お得！」マークがつきます。</p>
+          <div class="step-zoom result"><img src="img/screen-compare.webp" width="390" height="770" loading="lazy" alt="お茶 2L がお得と表示された比較結果と「買った！ +154円」ボタン"></div>
+        </li>
+        <li class="card step">
+          <h3><span class="step-number" aria-hidden="true">3</span><span><span class="heading-phrase">買ったら記録して</span><wbr><span class="heading-phrase">お得をためる</span></span></h3>
+          <p>「買った！」を押すと、浮いた金額が節約ログにたまります。</p>
+          <div class="phone"><img src="img/screen-log.webp" width="390" height="770" loading="lazy" alt="月ごとの節約額が棒グラフで見られる節約ログ画面"></div>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2><span class="heading-phrase">ネコとワンコ、</span><wbr><span class="heading-phrase">好きなほうで</span></h2>
+        <p>右上の歯車から設定をひらくと、テーマを切りかえられます。</p>
+      </div>
+      <div class="themes">
+        <article class="theme">
+          <h3>ネコのピンク</h3>
+          <div class="theme-preview">
+            <div class="phone"><img src="img/screen-home.webp" width="390" height="770" loading="lazy" alt="節約の合計が1,925円と表示された、三毛猫のピンクテーマのホーム画面"></div>
+            <img class="theme-pet" src="../assets/mascot.webp" width="150" height="150" loading="lazy" alt="三毛猫のマスコット">
+          </div>
+        </article>
+        <article class="theme dog">
+          <h3>ワンコのブルー</h3>
+          <div class="theme-preview">
+            <div class="phone"><img src="img/screen-dog.webp" width="390" height="770" loading="lazy" alt="ボーダーコリーのブルーテーマで表示した、お茶の単価比較画面"></div>
+            <img class="theme-pet" src="../assets/dog/mascot.webp" width="150" height="150" loading="lazy" alt="ボーダーコリーのマスコット">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="faq">
+      <div class="section-title"><h2>よくある質問</h2></div>
+      <details class="card">
+        <summary>本当に無料？</summary>
+        <div class="answer"><p>無料です。会員登録も不要です。</p></div>
+      </details>
+      <details class="card">
+        <summary>入力したデータはどこに保存されますか？</summary>
+        <div class="answer">
+          <p>お使いの端末（ブラウザ）の中だけに保存されます。サーバーには送られません。</p>
+          <p>機種変更のときは、設定の「バックアップを保存」でファイルを保存し、新しい端末の「バックアップから戻す」でそのファイルを選んでください。</p>
+        </div>
+      </details>
+      <details class="card">
+        <summary>ホーム画面に追加するには？</summary>
+        <div class="answer">
+          <p><strong>iPhone</strong>では、Safariの共有ボタン（□に↑）から「ホーム画面に追加」を選びます。</p>
+          <p><strong>Android</strong>では、Chromeのメニュー（︙）から「ホーム画面に追加」または「アプリをインストール」を選びます。</p>
+        </div>
+      </details>
+      <details class="card">
+        <summary>電波がない場所でも使えますか？</summary>
+        <div class="answer"><p>一度ひらいたあとは、電波がなくても使えます。お店でさっと使うには、ホーム画面に追加しておくと便利です。</p></div>
+      </details>
+      <details class="card">
+        <summary>「楽天でさがす」とは？</summary>
+        <div class="answer"><p>一番お得だった商品を楽天市場で検索できるリンクです（PR）。購入されると運営者に紹介料が入ることがありますが、お支払い金額は変わりません。リンクを押したときだけ、商品名が楽天に送られます。</p></div>
+      </details>
+    </section>
+
+    <section class="closing">
+      <img src="../assets/mascot-happy.webp" width="150" height="150" loading="lazy" alt="にっこり笑う三毛猫">
+      <div>
+        <h2><span class="heading-phrase">今日のお買い物から、</span><wbr><span class="heading-phrase">さっそく。</span></h2>
+        <a class="btn red large" href="../#compare">さっそく使ってみる（無料）</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <nav aria-label="フッター">
+        <a href="https://ofuse.me/d2539aa0" target="_blank" rel="noopener">おトクらべを応援する（OFUSE）</a>
+        <a href="https://forms.gle/TMEP2VrF7frcmtrj8" target="_blank" rel="noopener">ご意見・不具合を送る</a>
+        <a href="../">アプリをひらく</a>
+      </nav>
+      <p>アクセス数を知るためにCloudflare Web Analytics（Cookieなし）を使っています。入力した内容や記録は送信されません。</p>
+      <p class="copyright">© 2026 おトクらべ</p>
+    </div>
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a23232aa6efa49e7b6b65317015e7496"}'></script>
+</body>
+</html>
