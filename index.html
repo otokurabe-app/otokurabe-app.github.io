@@ -500,6 +500,9 @@ body[data-r=compare] .hist-btn { display: inline-flex; margin-left: 0; }
 .tip-card img { flex: none; width: 64px; height: 64px; object-fit: contain; }
 .tip-card p { margin: 0; font-size: 13px; line-height: 1.6; }
 .tip-btn { width: 100%; margin-top: 10px; gap: 4px; }
+.tip-box { margin-bottom: 14px; }
+.fb-btn { width: 100%; gap: 6px; font-size: 14px; text-decoration: none; }
+.fb-note { margin: 6px 0 4px; }
 
 /* チュートリアル */
 .tour-again { width: 100%; font-size: 14px; }
@@ -766,8 +769,11 @@ body[data-r=compare] .page { padding-top: 14px; }
       </div>
       <a class="btn red tip-btn" data-tip target="_blank" rel="noopener"><span aria-hidden="true">♡</span> <span id="tipLabel">応援する</span></a>
     </div>
+    <h3 class="set-k">ご意見・お問い合わせ</h3>
+    <a class="btn ghost fb-btn" href="https://forms.gle/TMEP2VrF7frcmtrj8" target="_blank" rel="noopener"><span aria-hidden="true">✉</span> ご意見・不具合を送る</a>
+    <p class="about fb-note">「ここが使いにくい」「こんな機能がほしい」など、なんでもお気軽にどうぞ。</p>
     <h3 class="set-k">このアプリについて</h3>
-    <p class="about">おトクらべは楽天アフィリエイトを利用しています。「楽天でさがす」（PR）のリンクから商品を購入すると、運営者に紹介料が支払われることがあります。お支払いの金額は変わりません。入力した内容や記録は、お使いの端末の中だけに保存されます。「楽天でさがす」を押したときだけ、検索のために商品名が楽天に送られます。</p>
+    <p class="about">おトクらべは楽天アフィリエイトを利用しています。「楽天でさがす」（PR）のリンクから商品を購入すると、運営者に紹介料が支払われることがあります。お支払いの金額は変わりません。入力した内容や記録は、お使いの端末の中だけに保存されます。「楽天でさがす」を押したときだけ、検索のために商品名が楽天に送られます。<span id="anaNote" hidden>また、使われている数を知るために Cloudflare Web Analytics で訪問数を数えています。Cookieは使わず、入力した内容や記録は送られません。</span></p>
   </section>
 </div>
 
@@ -1254,6 +1260,16 @@ $('tour').addEventListener('touchend',e=>{
   if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;
   if(Math.abs(dx)>50)stepTour(dx<0?1:-1);
 });
+
+/* ---------- アクセス解析（Cloudflare Web Analytics・Cookieなし） ---------- */
+const CF_BEACON_TOKEN='';
+if(CF_BEACON_TOKEN&&/^https?:$/.test(location.protocol)&&!/^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname)){
+  const sc=document.createElement('script');sc.defer=true;
+  sc.src='https://static.cloudflareinsights.com/beacon.min.js';
+  sc.dataset.cfBeacon=JSON.stringify({token:CF_BEACON_TOKEN,spa:false});
+  document.head.appendChild(sc);
+}
+$('anaNote').hidden=!CF_BEACON_TOKEN;
 
 /* ---------- ホーム画面に追加・オフライン ---------- */
 const A2HSX='otoku-a2hs-x';
