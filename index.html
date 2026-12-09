@@ -822,25 +822,25 @@ body[data-r=compare] .page { padding-top: 14px; }
 
 <script>
 {
-const UNITS={g:{f:'w',k:1},kg:{f:'w',k:1000},ml:{f:'v',k:1},L:{f:'v',k:1000},m:{f:'m',k:1},'個':{f:'個',k:1},'枚':{f:'枚',k:1},'本':{f:'本',k:1},'ロール':{f:'ロール',k:1},'回分':{f:'回分',k:1}};
-const BASE={w:[100,'100gあたり'],v:[100,'100mlあたり'],m:[1,'1mあたり']};
-const baseOf=f=>BASE[f]||[1,'1'+f+'あたり'];
+/* 内容量は単位なしの数字だけ。くらべる商品どうしで単位をそろえて入れてもらう */
+const baseFor=totals=>Math.min(...totals)>=100?[100,'100あたり']:[1,'1あたり'];
+// 以前の版（単位を選ぶ方式）で保存した内容は、kg→g・L→ml にそろえて数字だけにする
+const OLDK={kg:1000,L:1000};
+const migrateItem=it=>{if(it&&it.unit!==undefined){const k=OLDK[it.unit];if(k&&isFinite(num(it.qty)))it.qty=String(+(num(it.qty)*k).toFixed(6));delete it.unit}return it};
 const LETTERS='ABCDEF';
 const KEY='otoku-v1',LOGKEY='otoku-log-v1';
-const SAMPLE={tax:'8',items:[
-  {name:'お茶 2L',price:'178',qty:'2',unit:'L',count:'1',disc:'',taxEx:false},
-  {name:'お茶 500ml 6本',price:'498',qty:'500',unit:'ml',count:'6',disc:'',taxEx:false}]};
-const blank=()=>({name:'',price:'',qty:'',unit:'g',count:'1',disc:'',taxEx:false});
+const blank=()=>({name:'',price:'',qty:'',count:'',disc:'',taxEx:false});
 const load=(k)=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 let st=load(KEY);
 const fresh=!st||!Array.isArray(st.items)||!st.items.length;
-if(fresh)st=JSON.parse(JSON.stringify(SAMPLE));
+if(fresh)st={tax:'8',items:[blank(),blank()]};
 let log=load(LOGKEY);if(!Array.isArray(log))log=[];
 
 const $=id=>document.getElementById(id);
 const tagsEl=$('tags');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>{const n=parseFloat(String(v).replace(/[,，]/g,'').replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)));return isFinite(n)?n:NaN};
+if(!fresh)st.items.forEach(migrateItem);
 const fmt=n=>{const d=n<10?2:n<1000?1:0;return n.toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d})};
 const yen=n=>Math.round(n).toLocaleString('ja-JP');
 const label=(it,i)=>it.name.trim()||LETTERS[i];
@@ -864,7 +864,6 @@ addEventListener('hashchange',route);
 
 /* ---------- くらべる ---------- */
 function tagHTML(it,i){
-  const opts=Object.keys(UNITS).map(u=>`<option${u===it.unit?' selected':''}>${u}</option>`).join('');
   return `<article class="tag" data-i="${i}">
   <div class="tag-h"><span class="lab">${LETTERS[i]}</span>
     <input class="nm" data-k="name" value="${esc(it.name)}" placeholder="商品名（なくてもOK）" aria-label="${LETTERS[i]}の商品名">
@@ -872,7 +871,7 @@ function tagHTML(it,i){
   </div>
   <div class="body">
     <label class="f price">価格<span class="box"><input data-k="price" inputmode="decimal" value="${esc(it.price)}" placeholder="0"><em>円</em></span></label>
-    <label class="f">内容量<span class="box"><input data-k="qty" inputmode="decimal" value="${esc(it.qty)}" placeholder="0"><select data-k="unit" aria-label="単位">${opts}</select></span></label>
+    <label class="f">内容量<span class="box"><input data-k="qty" inputmode="decimal" value="${esc(it.qty)}" placeholder="0"></span></label>
     <label class="f">入数<span class="box"><input data-k="count" inputmode="decimal" value="${esc(it.count)}" placeholder="1"><em>こ</em></span></label>
     <label class="f">値引き<span class="box"><input data-k="disc" inputmode="decimal" value="${esc(it.disc)}" placeholder="0"><em>%引</em></span></label>
     <div class="foot">
@@ -887,7 +886,7 @@ function tagHTML(it,i){
 
 function build(){
   tagsEl.innerHTML='<div class="tbar" id="tbar">'
-    +(fresh&&!st.touched?'<p class="sample" id="sample">例として「お茶」を入れてあります。数字を書きかえて使ってください。</p>':'<span></span>')
+    +'<p class="sample" id="sample">内容量は、くらべる商品どうしで同じ単位にそろえて入れてね（2Lと500mlなら 2000 と 500）</p>'
     +`<label class="tax">税抜価格の税率 <select id="taxRate"><option value="8"${st.tax==='8'?' selected':''}>8%（食品など）</option><option value="10"${st.tax==='10'?' selected':''}>10%（日用品など）</option></select></label></div>`
     +st.items.map(tagHTML).join('')
     +(st.items.length<6?'<button class="add" type="button" id="add">＋ 商品を追加</button>':'');
@@ -897,6 +896,7 @@ function build(){
 /* ---------- くらべた履歴（自動保存） ---------- */
 const HISTKEY='otoku-hist-v1',HISTMAX=60;
 let hist=load(HISTKEY);if(!Array.isArray(hist))hist=[];
+hist.forEach(h=>Array.isArray(h.items)&&h.items.forEach(migrateItem));
 const saveHistStore=()=>{try{localStorage.setItem(HISTKEY,JSON.stringify(hist))}catch(e){}};
 let histT;
 function queueHist(){clearTimeout(histT);histT=setTimeout(saveHist,1200)}
@@ -944,13 +944,13 @@ applyTheme(theme);
 
 function histHTML(h){
   const rows=evalItems(h.items,h.tax),ok=rows.filter(r=>r.ok);
-  const same=new Set(ok.map(r=>r.f)).size===1;
-  const best=same&&ok.length>1?ok.reduce((a,b)=>b.unit<a.unit?b:a):null;
+  const best=ok.length>1?ok.reduce((a,b)=>b.unit<a.unit?b:a):null;
+  const [hb,hbl]=ok.length?baseFor(ok.map(r=>r.total)):[1,''];
   const d=new Date(h.at);
   const when=`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;
   const items=h.items.map((it,i)=>{
     const r=rows[i];
-    return `<span class="hi${best&&r===best?' win':''}"><span class="n">${esc(label(it,i))}</span>${r.ok?`<b>${fmt(r.unit)}円</b><small>${baseOf(r.f)[1].replace('あたり','')}</small>`:'<small>未入力</small>'}</span>`;
+    return `<span class="hi${best&&r===best?' win':''}"><span class="n">${esc(label(it,i))}</span>${r.ok?`<b>${fmt(r.unit*hb)}円</b><small>${hbl.replace('あたり','')}</small>`:'<small>未入力</small>'}</span>`;
   }).join('');
   const now=h.id===st.histId;
   return `<li class="hist${now?' now':''}"><button class="hist-open" type="button" data-open="${h.id}"><span class="hist-d">${when}${now?'<span class="tag-now">いま開いている</span>':''}</span>${items}</button><button class="x" type="button" data-hrm="${h.id}" aria-label="この履歴を消す">×</button></li>`;
@@ -1003,59 +1003,60 @@ const sig=()=>JSON.stringify([st.items,st.tax,packs]);
 function evalItems(items,taxPct){
   const tax=+taxPct/100;
   return items.map((it,i)=>{
-    const p=num(it.price),q=num(it.qty),c=num(it.count||1)||1,d=num(it.disc)||0,u=UNITS[it.unit];
-    if(!u||!(p>0&&q>0&&c>0))return {i,ok:false};
+    const p=num(it.price),q=num(it.qty),c=num(it.count||1)||1,d=num(it.disc)||0;
+    if(!(p>0&&q>0&&c>0))return {i,ok:false};
     const eff=p*(1-Math.min(Math.max(d,0),100)/100)*(it.taxEx?1+tax:1);
-    const total=q*u.k*c,[b]=baseOf(u.f);
-    return {i,ok:true,f:u.f,eff,total,unit:eff/total*b};
+    const total=q*c;
+    return {i,ok:true,eff,total,unit:eff/total};   // unit は「量1あたり」の値段
   });
 }
 function calc(){
   // 税率の選択は「税抜の価格」にチェックがあるときだけ出す
   const anyEx=st.items.some(it=>it.taxEx);
   $('taxRate').closest('.tax').hidden=!anyEx;
-  $('tbar').hidden=!anyEx&&!$('sample');
   const rows=evalItems(st.items,st.tax);
   queueHist();
   const ok=rows.filter(r=>r.ok);
-  const fams=[...new Set(ok.map(r=>r.f))];
+  // 表示の基準：どの商品も量が100以上なら「100あたり」、そうでなければ「1あたり」
+  const [b,bl]=ok.length?baseFor(ok.map(r=>r.total)):[1,''];
   const tagEls=tagsEl.querySelectorAll('.tag');
   tagEls.forEach((el,k)=>{
     const r=rows[k];el.classList.remove('win');
-    el.querySelector('.ul').textContent=r.ok?baseOf(r.f)[1]:'';
-    el.querySelector('.uv').textContent=r.ok?fmt(r.unit):'―';
+    el.querySelector('.ul').textContent=r.ok?bl:'';
+    el.querySelector('.uv').textContent=r.ok?fmt(r.unit*b):'―';
   });
   const T=$('rTitle'),S=$('rSub'),B=$('bars'),N=$('rNote');
   B.innerHTML='';N.textContent='';pending=null;$('buy').hidden=true;$('shop').hidden=true;
   const resultMascot=document.querySelector('.result-think');
   const winnerMascot=document.querySelector('.result-happy');
   winnerMascot.hidden=true;
-  resultMascot.hidden=ok.length>=2&&fams.length===1;
+  resultMascot.hidden=ok.length>=2;
   if(ok.length<2){T.textContent='入力まち';S.textContent='2つ以上の商品に、価格と内容量を入れてください。';return}
-  if(fams.length>1){T.textContent='くらべられません';S.textContent='単位の種類がちがいます（gとmlなど）。同じ種類の単位にそろえてください。';return}
-  const [b,bl]=baseOf(fams[0]);
   const sorted=[...ok].sort((a,b)=>a.unit-b.unit);
+  const totals=ok.map(r=>r.total),ratio=Math.max(...totals)/Math.min(...totals);
+  const unitWarn=ratio>=100?'量の差がとても大きいです。単位（gとkg、mlとLなど）がそろっているか確認してね。':'';
   const best=sorted[0],worst=sorted[sorted.length-1],second=sorted[1];
   const tie=(second.unit-best.unit)/second.unit<0.005;
   const bn=label(st.items[best.i],best.i);
   if(tie){
     T.textContent='ほぼ同じ';
-    S.textContent=`${bl} の差は ${fmt(second.unit-best.unit)}円。どちらを選んでも変わりません。`;
+    S.textContent=`${bl} の差は ${fmt((second.unit-best.unit)*b)}円。どちらを選んでも変わりません。`;
   }else{
     T.innerHTML=`<span class="w">${esc(bn)}</span> がお得`;
     const sn=label(st.items[second.i],second.i);
     const pct=Math.round((second.unit-best.unit)/second.unit*100);
-    S.textContent=`${sn}より ${bl} ${fmt(second.unit-best.unit)}円安い（約${pct}%おトク）`;
-    const save2=(second.unit-best.unit)/b*second.total;
+    S.textContent=`${sn}より ${bl} ${fmt((second.unit-best.unit)*b)}円安い（約${pct}%おトク）`;
+    const save2=(second.unit-best.unit)*second.total;
     if(save2>=1)N.textContent=`${sn} 1つ分と同じ量を${bn}で買うと、約${yen(save2)}円の節約になります。`;
     tagEls[best.i].classList.add('win');
     winnerMascot.hidden=false;
     // 買った記録：お得な商品を買った量 × 2番目との単価差
-    const per=(second.unit-best.unit)/b*best.total;
-    pending={name:bn,vs:sn,unitLabel:bl,bestUnit:best.unit,vsUnit:second.unit,perPack:per,price:best.eff};
+    const per=(second.unit-best.unit)*best.total;
+    pending={name:bn,vs:sn,unitLabel:bl,bestUnit:best.unit*b,vsUnit:second.unit*b,perPack:per,price:best.eff};
     renderBuy();renderShop(st.items[best.i].name.trim());
   }
-  B.innerHTML=sorted.map(r=>`<div class="bar${!tie&&r===best?' win':''}"><span class="n">${esc(label(st.items[r.i],r.i))}</span><span class="t"><i style="width:${(r.unit/worst.unit*100).toFixed(1)}%"></i></span><span class="v">${fmt(r.unit)}円</span></div>`).join('');
+  if(unitWarn)N.textContent=unitWarn;
+  B.innerHTML=sorted.map(r=>`<div class="bar${!tie&&r===best?' win':''}"><span class="n">${esc(label(st.items[r.i],r.i))}</span><span class="t"><i style="width:${(r.unit/worst.unit*100).toFixed(1)}%"></i></span><span class="v">${fmt(r.unit*b)}円</span></div>`).join('');
 }
 
 /* ---------- 楽天アフィリエイト ---------- */
@@ -1217,10 +1218,10 @@ const ICON_HIST='<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4
 const TOUR=[
   {t:'おトクらべへようこそ！',p:'お店で「どっちが安いの？」と迷ったときに、量あたりの値段をくらべて、お得なほうをすぐに教えるアプリです。',
    art:()=>`<img class="tour-mascot" src="${mascotSrc('mascot')}" alt=""><span class="tour-bubble">はじめまして♪</span>`},
-  {t:'価格と量を入れる',p:'「くらべる」で、値札の<b>価格</b>と<b>内容量</b>を入れます。まとめ売りは<b>入数</b>も入れてね。',
-   art:()=>`<div class="mini-tags"><div class="mini-tag"><div class="h">A お茶 2L</div><div class="f"><b>178</b> 円</div><div class="f">2 L</div></div><div class="mini-tag"><div class="h">B お茶 500ml</div><div class="f"><b class="typing">498</b> 円</div><div class="f">500 ml × 6</div></div></div>`},
-  {t:'お得なほうがひと目でわかる',p:'100gあたり・100mlあたりの値段を自動で計算。一番お得な商品に<b>「お得！」</b>のマークが付きます。',
-   art:()=>`<div class="mini-tags"><div class="mini-tag win"><span class="bdg">お得！</span><div class="h">A お茶 2L</div><div class="u">100mlあたり<br><b>8.90</b>円</div></div><div class="mini-tag lose"><div class="h">B お茶 500ml</div><div class="u">100mlあたり<br><b>16.6</b>円</div></div></div>`},
+  {t:'価格と量を入れる',p:'「くらべる」で、値札の<b>価格</b>と<b>内容量</b>を入れます。内容量は<b>同じ単位</b>にそろえてね（2Lなら2000）。まとめ売りは<b>入数</b>も。',
+   art:()=>`<div class="mini-tags"><div class="mini-tag"><div class="h">A お茶 2L</div><div class="f"><b>178</b> 円</div><div class="f">2000</div></div><div class="mini-tag"><div class="h">B お茶 500ml</div><div class="f"><b class="typing">498</b> 円</div><div class="f">500 × 6</div></div></div>`},
+  {t:'お得なほうがひと目でわかる',p:'量あたりの値段を自動で計算。一番お得な商品に<b>「お得！」</b>のマークが付きます。',
+   art:()=>`<div class="mini-tags"><div class="mini-tag win"><span class="bdg">お得！</span><div class="h">A お茶 2L</div><div class="u">100あたり<br><b>8.90</b>円</div></div><div class="mini-tag lose"><div class="h">B お茶 500ml</div><div class="u">100あたり<br><b>16.6</b>円</div></div></div>`},
   {t:'買ったら記録して、お得をためる',p:'お得なほうを買ったら<b>「これを買った」</b>を押してね。浮いたお金がホームの<b>合計</b>にたまっていきます。',
    art:()=>`<div class="mini-buy"><span class="mini-btn">これを買った → +154円</span><span class="mini-arrow">↓</span><span class="mini-sum"><img src="${mascotSrc('mascot-happy')}" alt="">合計 <b>154</b>円</span></div>`},
   {t:'こんなこともできるよ',p:'入力した内容は<b>履歴</b>に自動で保存。右上の<b>設定</b>から、ネコと犬のきせかえもできます。',
